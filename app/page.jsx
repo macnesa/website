@@ -1,9 +1,13 @@
+import HomeMotion from "@/components/HomeMotion";
+
 export default function Home() {
   return (
     <main
       id="main-content"
+      data-motion-root=""
       className="min-h-screen overflow-hidden bg-[#f4efe5] text-[#171614]"
     >
+      <HomeMotion />
       <Header />
       <Hero />
       <SelectedWork />
@@ -109,6 +113,7 @@ function Hero() {
   return (
     <section
       id="top"
+      data-section="hero"
       className="relative min-h-[calc(100svh-72px)] overflow-hidden border-b border-[#171614]/10"
     >
       <div className="pointer-events-none absolute inset-0">
@@ -120,16 +125,25 @@ function Hero() {
 
       <div className="relative mx-auto flex min-h-[calc(100svh-72px)] w-full max-w-[1440px] flex-col px-4 py-[clamp(60px,7.5vw,104px)] sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
-          <p className="text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#8a6f3e]">
+          <p
+            data-reveal=""
+            className="text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#8a6f3e]"
+          >
             {hero.eyebrow}
           </p>
 
           <div className="max-w-[420px] lg:justify-self-end">
-            <p className="text-pretty text-[clamp(1.16rem,1.65vw,1.42rem)] leading-[1.48] tracking-[-0.032em] text-[#4f4a43]">
+            <p
+              data-reveal=""
+              className="text-pretty text-[clamp(1.16rem,1.65vw,1.42rem)] leading-[1.48] tracking-[-0.032em] text-[#4f4a43]"
+            >
               {hero.body}
             </p>
 
-            <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div
+              data-reveal=""
+              className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center"
+            >
               <a
                 href="#work"
                 className="inline-flex items-center justify-center rounded-full bg-[#171614] px-6 py-3 text-sm font-medium text-[#f4efe5] transition hover:bg-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
@@ -149,16 +163,24 @@ function Hero() {
 
         <div className="mt-auto pt-[clamp(3.75rem,8.5vw,8rem)]">
           <h1 className="max-w-none text-[clamp(5rem,22vw,8.5rem)] font-semibold uppercase leading-[0.84] tracking-[-0.095em] text-[#171614] sm:text-[clamp(5.8rem,17.6vw,18rem)] sm:leading-[0.78] sm:tracking-[-0.11em] lg:leading-[0.77]">
-            <span className="block">{hero.headlineTop}</span>
-            <span className="block">{hero.headlineBottom}</span>
+            <span data-hero-line="" className="block">
+              {hero.headlineTop}
+            </span>
+            <span data-hero-line="" className="block">
+              {hero.headlineBottom}
+            </span>
           </h1>
         </div>
 
-        <div className="mt-[clamp(2.25rem,4.5vw,4rem)] border-t border-[#171614]/[0.12] pt-5">
+        <div
+          data-line=""
+          className="mt-[clamp(2.25rem,4.5vw,4rem)] border-t border-[#171614]/[0.12] pt-5"
+        >
           <div className="grid gap-4 md:grid-cols-3">
             {marks.map((mark, index) => (
               <div
                 key={mark}
+                data-row=""
                 className="flex items-center justify-between gap-4 border-b border-[#171614]/10 pb-4 md:border-b-0 md:border-r md:pb-0 md:pr-5 last:md:border-r-0"
               >
                 <p className="text-sm text-[#625d55]">{mark}</p>
@@ -244,6 +266,7 @@ function SelectedWork() {
   return (
     <section
       id="work"
+      data-section="work"
       className="relative overflow-hidden border-b border-[#171614]/10 py-[clamp(76px,9vw,132px)]"
     >
       <div className="pointer-events-none absolute inset-0">
@@ -260,12 +283,18 @@ function SelectedWork() {
               {section.eyebrow}
             </p>
 
-            <h2 className="mt-5 max-w-[680px] text-[clamp(2.7rem,4.8vw,5.2rem)] font-semibold leading-[0.9] tracking-[-0.074em] text-[#171614]">
+            <h2
+              data-reveal=""
+              className="mt-5 max-w-[680px] text-[clamp(2.7rem,4.8vw,5.2rem)] font-semibold leading-[0.9] tracking-[-0.074em] text-[#171614]"
+            >
               {section.title}
             </h2>
           </div>
 
-          <p className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52] lg:justify-self-end">
+          <p
+            data-reveal=""
+            className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52] lg:justify-self-end"
+          >
             {section.description}
           </p>
         </div>
@@ -299,6 +328,7 @@ function SelectedWork() {
             return (
               <article
                 key={project.title}
+                data-slab=""
                 className={`relative overflow-hidden border ${slabClasses}`}
               >
                 <div
@@ -307,6 +337,7 @@ function SelectedWork() {
 
                 <div className="relative z-10 flex min-h-[clamp(340px,38vw,500px)] flex-col gap-[clamp(2.75rem,5.6vw,4.5rem)] p-5 sm:p-7 lg:p-8">
                   <div
+                    data-line=""
                     className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b pb-4 ${strongLineClass}`}
                   >
                     <div className="flex min-w-0 items-center gap-4">
@@ -330,19 +361,26 @@ function SelectedWork() {
 
                   <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
                     <div className="min-w-0">
-                      <h3 className="max-w-[780px] text-[clamp(2.9rem,5.5vw,5.8rem)] font-semibold leading-[0.85] tracking-[-0.084em]">
+                      <h3
+                        data-title-mask=""
+                        className="max-w-[780px] text-[clamp(2.9rem,5.5vw,5.8rem)] font-semibold leading-[0.85] tracking-[-0.084em]"
+                      >
                         {project.title}
                       </h3>
                     </div>
 
                     <div className="min-w-0">
                       <p
+                        data-reveal=""
                         className={`max-w-[390px] text-pretty text-[clamp(1rem,1.28vw,1.12rem)] leading-[1.6] tracking-[-0.018em] ${mainMutedClass}`}
                       >
                         {project.summary}
                       </p>
 
-                      <div className={`mt-7 border-t pt-4 ${strongLineClass}`}>
+                      <div
+                        data-reveal=""
+                        className={`mt-7 border-t pt-4 ${strongLineClass}`}
+                      >
                         {project.details.map((detail) => (
                           <div
                             key={detail.label}
@@ -383,6 +421,7 @@ function SelectedWork() {
             {otherRecords.map((record) => (
               <article
                 key={record.title}
+                data-row=""
                 className="border-b border-[#171614]/10 py-5"
               >
                 <div className="grid gap-4 md:grid-cols-[72px_minmax(220px,0.95fr)_minmax(280px,390px)] md:items-start">
@@ -458,6 +497,7 @@ function Capabilities() {
   return (
     <section
       id="capabilities"
+      data-section="capabilities"
       className="relative overflow-hidden border-b border-[#171614]/10 py-[clamp(76px,9vw,132px)]"
     >
       <div className="pointer-events-none absolute inset-0">
@@ -474,17 +514,26 @@ function Capabilities() {
               {section.eyebrow}
             </p>
 
-            <h2 className="mt-5 max-w-[680px] text-[clamp(2.7rem,4.8vw,5.2rem)] font-semibold leading-[0.9] tracking-[-0.074em] text-[#171614]">
+            <h2
+              data-reveal=""
+              className="mt-5 max-w-[680px] text-[clamp(2.7rem,4.8vw,5.2rem)] font-semibold leading-[0.9] tracking-[-0.074em] text-[#171614]"
+            >
               {section.title}
             </h2>
           </div>
 
-          <p className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52] lg:justify-self-end">
+          <p
+            data-reveal=""
+            className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52] lg:justify-self-end"
+          >
             {section.description}
           </p>
         </div>
 
-        <div className="mt-[clamp(3.5rem,7vw,6rem)] border-y border-[#171614]/15">
+        <div
+          data-line=""
+          className="mt-[clamp(3.5rem,7vw,6rem)] border-y border-[#171614]/15"
+        >
           <div className="grid gap-0 md:grid-cols-2 lg:grid-cols-4">
             {capabilities.map((capability, index) => {
               const isLast = index === capabilities.length - 1;
@@ -495,6 +544,7 @@ function Capabilities() {
               return (
                 <article
                   key={capability.title}
+                  data-row=""
                   className={`py-7 lg:py-8 ${
                     !isLast ? "border-b border-[#171614]/10" : ""
                   } ${
@@ -561,6 +611,7 @@ function Background() {
   return (
     <section
       id="background"
+      data-section="background"
       className="relative overflow-hidden border-b border-[#171614]/10 py-[clamp(72px,8.5vw,120px)]"
     >
       <div className="pointer-events-none absolute inset-0">
@@ -576,7 +627,10 @@ function Background() {
             {background.eyebrow}
           </p>
 
-          <h2 className="mt-5 max-w-[760px] text-balance text-[clamp(2.6rem,4.4vw,4.8rem)] font-semibold leading-[0.92] tracking-[-0.065em] text-[#171614]">
+          <h2
+            data-reveal=""
+            className="mt-5 max-w-[760px] text-balance text-[clamp(2.6rem,4.4vw,4.8rem)] font-semibold leading-[0.92] tracking-[-0.065em] text-[#171614]"
+          >
             {background.title}
           </h2>
         </div>
@@ -586,6 +640,7 @@ function Background() {
             {background.paragraphs.map((paragraph) => (
               <p
                 key={paragraph}
+                data-reveal=""
                 className="m-0 max-w-[780px] text-pretty text-[clamp(1.04rem,1.35vw,1.18rem)] leading-[1.62] tracking-[-0.02em] text-[#625d55]"
               >
                 {paragraph}
@@ -597,6 +652,7 @@ function Background() {
             {records.map((record) => (
               <div
                 key={record.label}
+                data-row=""
                 className="grid gap-3 border-b border-[#171614]/10 py-4 sm:grid-cols-[170px_1fr]"
               >
                 <p className="m-0 text-[11px] font-bold uppercase leading-6 tracking-[0.16em] text-[#6d6558]">
@@ -654,6 +710,7 @@ function Contact() {
   return (
     <section
       id="contact"
+      data-section="contact"
       className="relative overflow-hidden bg-[#121923] py-[clamp(76px,9vw,132px)] text-[#f4efe5]"
     >
       <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -662,18 +719,25 @@ function Contact() {
         </p>
 
         <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px] lg:items-end">
-          <h2 className="text-[clamp(4rem,13.5vw,14rem)] font-semibold uppercase leading-[0.76] tracking-[-0.105em] text-[#f4efe5]">
+          <h2
+            data-title-mask=""
+            className="text-[clamp(4rem,13.5vw,14rem)] font-semibold uppercase leading-[0.76] tracking-[-0.105em] text-[#f4efe5]"
+          >
             <span className="block">{contact.titleTop}</span>
             <span className="block">{contact.titleBottom}</span>
           </h2>
 
           <div>
-            <p className="max-w-md text-pretty text-lg leading-8 text-[#c7bfae]">
+            <p
+              data-reveal=""
+              className="max-w-md text-pretty text-lg leading-8 text-[#c7bfae]"
+            >
               {contact.description}
             </p>
 
             <a
               href={`mailto:${contact.email}`}
+              data-reveal=""
               className="mt-8 inline-flex min-h-24 min-w-24 items-center justify-center rounded-full bg-[#f4efe5] px-8 text-sm font-semibold text-[#121923] transition hover:scale-105 hover:bg-[#c8b27a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8b27a] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121923]"
             >
               Email me
@@ -686,6 +750,7 @@ function Contact() {
             <a
               key={link.label}
               href={link.href}
+              data-row=""
               className="grid gap-3 border-b border-[#f4efe5]/15 py-4 text-[#f4efe5] transition hover:border-[#c8b27a]/60 hover:text-[#c8b27a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8b27a] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121923] sm:grid-cols-[140px_1fr]"
             >
               <span className="text-[#c7bfae]">{link.label}</span>
@@ -717,8 +782,14 @@ function Footer() {
   ];
 
   return (
-    <footer className="border-t border-[#f4efe5]/10 bg-[#121923] py-8 text-[#c7bfae] sm:py-9">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+    <footer
+      data-section="footer"
+      className="border-t border-[#f4efe5]/10 bg-[#121923] py-8 text-[#c7bfae] sm:py-9"
+    >
+      <div
+        data-reveal=""
+        className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8"
+      >
         <div className="max-w-[560px]">
           <p className="text-sm font-semibold leading-none text-[#f4efe5]">
             {footer.name}
