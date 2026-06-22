@@ -1,4 +1,8 @@
 import HomeMotion from "@/components/HomeMotion";
+import HeroSignalField from "@/components/HeroSignalField";
+import GridRails from "@/components/layout/GridRails";
+import SiteFooter from "@/components/layout/SiteFooter";
+import SiteHeader from "@/components/layout/SiteHeader";
 
 export default function Home() {
   return (
@@ -8,92 +12,14 @@ export default function Home() {
       className="min-h-screen overflow-hidden bg-[#f4efe5] text-[#171614]"
     >
       <HomeMotion />
-      <Header />
+      <SiteHeader active="home" />
       <Hero />
       <SelectedWork />
       <Capabilities />
       <Background />
       <Contact />
-      <Footer />
+      <SiteFooter />
     </main>
-  );
-}
-
-function Header() {
-  const site = {
-    name: "Avrum",
-    role: "Web Developer",
-    email: "your.email@example.com",
-    cv: "/cv.pdf",
-  };
-
-  const navItems = [
-    { label: "Work", href: "#work" },
-    { label: "System", href: "#capabilities" },
-    { label: "Background", href: "#background" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-[#171614]/10 bg-[#f4efe5]/92 backdrop-blur-xl">
-      <a
-        href="#main-content"
-        className="fixed left-4 top-4 z-[999] -translate-y-[160%] bg-[#171614] px-4 py-2 text-sm font-semibold text-[#f4efe5] transition focus:translate-y-0 focus:outline-none"
-      >
-        Skip to content
-      </a>
-
-      <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <a
-          href="#top"
-          className="flex min-w-0 items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171614] text-sm font-semibold tracking-[-0.05em] text-[#f4efe5]">
-            AV
-          </span>
-
-          <span className="hidden sm:block">
-            <span className="block text-sm font-semibold leading-none tracking-[-0.03em] text-[#171614]">
-              {site.name}
-            </span>
-            <span className="mt-1 block text-xs leading-none text-[#6f6a60]">
-              {site.role}
-            </span>
-          </span>
-        </a>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-7 md:flex"
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm text-[#6f6a60] transition hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href={site.cv}
-            className="hidden rounded-full border border-[#171614]/15 px-4 py-2 text-sm text-[#6f6a60] transition hover:border-[#171614] hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5] sm:inline-flex"
-          >
-            CV
-          </a>
-
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex items-center justify-center rounded-full bg-[#171614] px-4 py-2 text-sm font-medium text-[#f4efe5] transition hover:bg-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
-          >
-            Email
-          </a>
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -116,12 +42,8 @@ function Hero() {
       data-section="hero"
       className="relative min-h-[calc(100svh-72px)] overflow-hidden border-b border-[#171614]/10"
     >
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[7%] top-0 h-full w-px bg-[#171614]/[0.04]" />
-        <div className="absolute left-[35%] top-0 h-full w-px bg-[#171614]/[0.026]" />
-        <div className="absolute left-[66%] top-0 h-full w-px bg-[#171614]/[0.026]" />
-        <div className="absolute right-[7%] top-0 h-full w-px bg-[#171614]/[0.04]" />
-      </div>
+      <HeroSignalField />
+      <GridRails />
 
       <div className="relative mx-auto flex min-h-[calc(100svh-72px)] w-full max-w-[1440px] flex-col px-4 py-[clamp(60px,7.5vw,104px)] sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
@@ -202,64 +124,53 @@ function SelectedWork() {
     eyebrow: "Work",
     title: "Selected work.",
     description:
-      "Business websites, premium frontend work, ecommerce flow, and internal software records.",
+      "Business websites across B2B manufacturing, luxury hospitality, agency identity, and ecommerce.",
   };
 
-  const featuredProjects = [
+  const projects = [
     {
       number: "01",
       title: "Alraimi Group",
-      label: "B2B Manufacturing Website",
+      label: "B2B Lead Generation Website",
       summary:
-        "Business website built for credibility, inquiry movement, email delivery, SEO setup, and deployment.",
-      year: "2026",
-      theme: "warm",
-      details: [
-        {
-          label: "Scope",
-          value: "Frontend / Inquiry Flow / Production",
-        },
-        {
-          label: "Stack",
-          value: "Next.js / Resend / SEO / Deployment",
-        },
-      ],
+        "Manufacturing website built around service education and structured production inquiries.",
+      focus: "Inquiry flow / File upload / Email delivery",
+      visual: "production",
+      plateClass: "bg-[#d2bea0] text-[#171614]",
+      plateLineClass: "border-[#171614]/20",
     },
     {
       number: "02",
       title: "Serenity Phinisi",
-      label: "Premium Yacht Website",
+      label: "Luxury Hospitality Website",
       summary:
-        "Premium yacht website built for atmosphere, responsive layout, motion, destination content, and contact flow.",
-      year: "2026",
-      theme: "dark",
-      details: [
-        {
-          label: "Scope",
-          value: "Premium Frontend / Responsive / Motion",
-        },
-        {
-          label: "Stack",
-          value: "Next.js / Motion / Vercel / Contact Flow",
-        },
-      ],
+        "Premium yacht charter website built around vessel trust, destination discovery, and inquiry paths.",
+      focus: "Visual storytelling / Rates / Charter inquiry",
+      visual: "hospitality",
+      plateClass: "bg-[#9aaead] text-[#14211f]",
+      plateLineClass: "border-[#14211f]/20",
     },
-  ];
-
-  const otherRecords = [
     {
       number: "03",
-      title: "Zodiar Fragrance",
-      label: "Shopify / Ecommerce Support",
-      detail:
-        "Email automation, discount logic, checkout requirements, and customer flow.",
+      title: "Boson Collective",
+      label: "Experimental Agency Portfolio",
+      summary:
+        "Agency portfolio built with cinematic motion, WebGL atmosphere, and CMS-backed structure.",
+      focus: "Motion system / WebGL / CMS",
+      visual: "agency",
+      plateClass: "bg-[#15161b] text-[#eee7da]",
+      plateLineClass: "border-[#eee7da]/15",
     },
     {
       number: "04",
-      title: "Healthtech Startup",
-      label: "Internal Application Background",
-      detail:
-        "Application logic, database workflows, protected pages, and production maintenance.",
+      title: "Zodiar Fragrance",
+      label: "Luxury Ecommerce Storefront",
+      summary:
+        "Shopify fragrance storefront shaped around editorial product discovery and purchase flow.",
+      focus: "Product journey / Collection flow / Email automation",
+      visual: "ecommerce",
+      plateClass: "bg-[#c66b39] text-[#fff3df]",
+      plateLineClass: "border-[#fff3df]/20",
     },
   ];
 
@@ -291,161 +202,135 @@ function SelectedWork() {
             </h2>
           </div>
 
-          <p
-            data-reveal=""
-            className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52] lg:justify-self-end"
-          >
-            {section.description}
-          </p>
+          <div className="lg:justify-self-end">
+            <p
+              data-reveal=""
+              className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52]"
+            >
+              {section.description}
+            </p>
+
+            <a
+              data-reveal=""
+              href="/work"
+              className="mt-6 inline-flex border-b border-[#171614]/25 pb-1 text-sm font-semibold tracking-[-0.01em] text-[#171614] transition-colors duration-200 hover:border-[#171614] motion-reduce:transition-none"
+            >
+              View all work
+            </a>
+          </div>
         </div>
 
-        <div className="mt-[clamp(3.5rem,7vw,6rem)] grid gap-5 md:gap-6">
-          {featuredProjects.map((project) => {
-            const isDark = project.theme === "dark";
-
-            const slabClasses = isDark
-              ? "border-[#111923] bg-[#111923] text-[#f4efe5]"
-              : "border-[#171614]/[0.18] bg-[#d8c7aa] text-[#171614]";
-
-            const overlayClasses = isDark
-              ? "bg-[linear-gradient(120deg,rgba(244,245,242,0.052),transparent_44%),radial-gradient(circle_at_88%_18%,rgba(200,178,122,0.07),transparent_34%)]"
-              : "bg-[linear-gradient(120deg,rgba(244,239,229,0.32),transparent_50%),radial-gradient(circle_at_88%_18%,rgba(23,22,20,0.045),transparent_34%)]";
-
-            const strongLineClass = isDark
-              ? "border-[#f4efe5]/[0.12]"
-              : "border-[#171614]/[0.14]";
-
-            const softLineClass = isDark
-              ? "border-[#f4efe5]/[0.10]"
-              : "border-[#171614]/[0.10]";
-
-            const accentClass = isDark ? "text-[#c8b27a]" : "text-[#8a6f3e]";
-            const labelClass = isDark ? "text-[#c8b27a]" : "text-[#6f562e]";
-            const mainMutedClass = isDark ? "text-[#d8d1c1]" : "text-[#3f392f]";
-            const softMutedClass = isDark ? "text-[#c7bfae]" : "text-[#625d55]";
-            const detailLabelClass = isDark ? "text-[#9f9889]" : "text-[#6d6558]";
-
-            return (
-              <article
-                key={project.title}
-                data-slab=""
-                className={`relative overflow-hidden border ${slabClasses}`}
-              >
+        <div className="mt-[clamp(3.5rem,7vw,6rem)] grid gap-5 md:gap-6 lg:auto-rows-fr lg:grid-cols-2">
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              data-slab=""
+              className="group/inspection flex h-full flex-col overflow-hidden border border-[#171614]/[0.18] bg-[#f4efe5] text-[#171614]"
+            >
+              <div className="px-5 pt-5 sm:px-6 sm:pt-6">
                 <div
-                  className={`pointer-events-none absolute inset-0 ${overlayClasses}`}
-                />
+                  data-line=""
+                  className="relative flex min-h-8 items-start justify-between gap-5 border-b border-[#171614]/[0.14] pb-4 transition-colors duration-200 ease-out after:pointer-events-none after:absolute after:bottom-[-1px] after:left-0 after:h-px after:w-[clamp(3.5rem,7vw,7rem)] after:origin-left after:scale-x-[0.28] after:bg-current after:opacity-[0.38] after:content-[''] after:transition-transform after:duration-200 after:ease-out group-hover/inspection:border-[#171614]/[0.28] group-hover/inspection:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none"
+                >
+                  <p className="shrink-0 text-sm font-semibold leading-none tabular-nums text-[#8a6f3e]">
+                    {project.number}
+                  </p>
 
-                <div className="relative z-10 flex min-h-[clamp(340px,38vw,500px)] flex-col gap-[clamp(2.75rem,5.6vw,4.5rem)] p-5 sm:p-7 lg:p-8">
-                  <div
-                    data-line=""
-                    className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b pb-4 ${strongLineClass}`}
-                  >
-                    <div className="flex min-w-0 items-center gap-4">
-                      <p
-                        className={`shrink-0 text-sm font-semibold leading-none tabular-nums ${accentClass}`}
-                      >
-                        {project.number}
-                      </p>
-
-                      <p
-                        className={`min-w-0 text-[11px] font-bold uppercase leading-none tracking-[0.2em] ${labelClass}`}
-                      >
-                        {project.label}
-                      </p>
-                    </div>
-
-                    <p className={`text-sm leading-6 ${softMutedClass}`}>
-                      {project.year}
-                    </p>
-                  </div>
-
-                  <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
-                    <div className="min-w-0">
-                      <h3
-                        data-title-mask=""
-                        className="max-w-[780px] text-[clamp(2.9rem,5.5vw,5.8rem)] font-semibold leading-[0.85] tracking-[-0.084em]"
-                      >
-                        {project.title}
-                      </h3>
-                    </div>
-
-                    <div className="min-w-0">
-                      <p
-                        data-reveal=""
-                        className={`max-w-[390px] text-pretty text-[clamp(1rem,1.28vw,1.12rem)] leading-[1.6] tracking-[-0.018em] ${mainMutedClass}`}
-                      >
-                        {project.summary}
-                      </p>
-
-                      <div
-                        data-reveal=""
-                        className={`mt-7 border-t pt-4 ${strongLineClass}`}
-                      >
-                        {project.details.map((detail) => (
-                          <div
-                            key={detail.label}
-                            className={`grid gap-2 border-b py-3 last:border-b-0 sm:grid-cols-[82px_1fr] ${softLineClass}`}
-                          >
-                            <p
-                              className={`text-[11px] font-bold uppercase leading-6 tracking-[0.16em] ${detailLabelClass}`}
-                            >
-                              {detail.label}
-                            </p>
-
-                            <p className={`text-sm leading-6 ${softMutedClass}`}>
-                              {detail.value}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <p className="max-w-[270px] text-right text-[10px] font-bold uppercase leading-[1.35] tracking-[0.18em] text-[#6f562e] sm:text-[11px]">
+                    {project.label}
+                  </p>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              </div>
 
-        <div className="mt-[clamp(3.75rem,7vw,5.75rem)] border-t border-[#171614]/15 pt-5">
-          <div className="grid gap-5 md:grid-cols-[1fr_390px] md:items-end">
-            <p className="text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#8a6f3e]">
-              Additional records
-            </p>
-
-            <p className="max-w-[390px] text-sm leading-6 text-[#625d55] md:justify-self-end">
-              Ecommerce support and internal software background.
-            </p>
-          </div>
-
-          <div className="mt-6 border-t border-[#171614]/10">
-            {otherRecords.map((record) => (
-              <article
-                key={record.title}
-                data-row=""
-                className="border-b border-[#171614]/10 py-5"
+              <div
+                aria-hidden="true"
+                className={`relative mx-5 mt-5 aspect-[16/9] overflow-hidden border ${project.plateLineClass} ${project.plateClass} sm:mx-6 sm:mt-6`}
               >
-                <div className="grid gap-4 md:grid-cols-[72px_minmax(220px,0.95fr)_minmax(280px,390px)] md:items-start">
-                  <p className="text-sm font-semibold tabular-nums text-[#8a6f3e]">
-                    {record.number}
+                <div className="absolute inset-x-0 top-[22%] border-t border-current opacity-18" />
+                <div className="absolute inset-x-0 bottom-[22%] border-t border-current opacity-18" />
+                <div className="absolute bottom-0 top-0 left-[30%] border-l border-current opacity-18" />
+                <div className="absolute bottom-0 top-0 right-[20%] border-l border-current opacity-18" />
+
+                {project.visual === "production" && (
+                  <>
+                    <div className="absolute left-[30%] right-[20%] top-[50%] border-t border-current opacity-40" />
+                    <div className="absolute left-[30%] top-[50%] h-[20%] border-l border-current opacity-35" />
+                    <div className="absolute left-[52%] top-[50%] h-[20%] border-l border-current opacity-35" />
+                    <div className="absolute right-[20%] top-[50%] h-[20%] border-l border-current opacity-35" />
+                    <div className="absolute left-[35%] top-[34%] h-2 w-2 rounded-full bg-current opacity-45" />
+                    <div className="absolute left-[57%] top-[34%] h-2 w-2 rounded-full bg-current opacity-35" />
+                  </>
+                )}
+
+                {project.visual === "hospitality" && (
+                  <>
+                    <div className="absolute -left-[10%] right-[8%] top-[50%] h-[34%] rounded-[50%] border-t border-current opacity-35" />
+                    <div className="absolute left-[10%] -right-[10%] top-[60%] h-[28%] rounded-[50%] border-t border-current opacity-28" />
+                    <div className="absolute right-[24%] top-[28%] h-[15%] w-[15%] rounded-full border border-current opacity-32" />
+                  </>
+                )}
+
+                {project.visual === "agency" && (
+                  <>
+                    <div className="absolute left-[42%] top-[20%] aspect-square w-[38%] rounded-full border border-[#b66b43]/45" />
+                    <div className="absolute left-[50%] top-[30%] aspect-square w-[23%] rounded-full border border-[#eee7da]/20" />
+                    <div className="absolute left-[60%] top-[43%] h-[7%] w-[7%] rounded-full border border-[#b66b43]/60 bg-[#b66b43]/25" />
+                    <div className="absolute left-[28%] right-[18%] top-1/2 -rotate-[18deg] border-t border-[#eee7da]/20" />
+                  </>
+                )}
+
+                {project.visual === "ecommerce" && (
+                  <>
+                    <div className="absolute left-[39%] top-[29%] h-[45%] w-[21%] border border-current opacity-34" />
+                    <div className="absolute left-[61%] top-[39%] h-[35%] w-[13%] border border-current opacity-24" />
+                    <div className="absolute left-[28%] right-[20%] top-[64%] border-t border-current opacity-38" />
+                    <div className="absolute left-[44%] top-[21%] h-2 w-2 rounded-full bg-current opacity-45" />
+                  </>
+                )}
+
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4 sm:bottom-5 sm:left-5 sm:right-5">
+                  <p className="text-[10px] font-bold uppercase leading-none tracking-[0.18em] opacity-65">
+                    {project.label}
                   </p>
 
-                  <div>
-                    <p className="text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#8a6f3e]">
-                      {record.label}
-                    </p>
-
-                    <h3 className="mt-3 text-[clamp(1.45rem,2.2vw,2.35rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-[#171614]">
-                      {record.title}
-                    </h3>
-                  </div>
-
-                  <p className="max-w-[390px] text-sm leading-6 text-[#5f5a52] md:justify-self-end">
-                    {record.detail}
+                  <p className="text-sm font-semibold tabular-nums opacity-65">
+                    {project.number}
                   </p>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3
+                  data-title-mask=""
+                  className="max-w-[620px] text-[clamp(2.3rem,4vw,4.35rem)] font-semibold leading-[0.88] tracking-[-0.076em]"
+                >
+                  {project.title}
+                </h3>
+
+                <p
+                  data-reveal=""
+                  className="mt-6 max-w-[530px] text-pretty text-[clamp(0.98rem,1.12vw,1.06rem)] leading-[1.58] tracking-[-0.018em] text-[#4f4a43] transition-colors duration-200 ease-out group-hover/inspection:text-[#28231d] motion-reduce:transition-none"
+                >
+                  {project.summary}
+                </p>
+
+                <div
+                  data-reveal=""
+                  className="mt-auto pt-8"
+                >
+                  <div className="border-t border-[#171614]/[0.14] pt-4">
+                    <p className="text-[10px] font-bold uppercase leading-none tracking-[0.18em] text-[#8a6f3e]">
+                      Focus
+                    </p>
+
+                    <p className="mt-3 max-w-[560px] text-sm leading-6 tracking-[-0.01em] text-[#625d55] transition-colors duration-200 ease-out group-hover/inspection:text-[#454039] motion-reduce:transition-none">
+                      {project.focus}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -760,65 +645,5 @@ function Contact() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  const footer = {
-    name: "Avrum",
-    email: "your.email@example.com",
-    line: "Business websites, frontend systems, and production support.",
-  };
-
-  const links = [
-    {
-      label: footer.email,
-      href: `mailto:${footer.email}`,
-    },
-    {
-      label: "Back to top",
-      href: "#top",
-    },
-  ];
-
-  return (
-    <footer
-      data-section="footer"
-      className="border-t border-[#f4efe5]/10 bg-[#121923] py-8 text-[#c7bfae] sm:py-9"
-    >
-      <div
-        data-reveal=""
-        className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8"
-      >
-        <div className="max-w-[560px]">
-          <p className="text-sm font-semibold leading-none text-[#f4efe5]">
-            {footer.name}
-          </p>
-
-          <p className="mt-2 text-sm leading-6 text-[#c7bfae]">
-            {footer.line}
-          </p>
-
-          <p className="mt-4 text-xs leading-5 text-[#c7bfae]/75 sm:text-sm sm:leading-6">
-            © {new Date().getFullYear()} {footer.name}. All rights reserved.
-          </p>
-        </div>
-
-        <nav
-          aria-label="Footer links"
-          className="flex flex-wrap gap-x-5 gap-y-2 md:justify-end"
-        >
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-sm leading-6 text-[#c7bfae] transition hover:text-[#f4efe5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8b27a] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121923]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </footer>
   );
 }
