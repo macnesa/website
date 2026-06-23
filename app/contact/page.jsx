@@ -1,15 +1,13 @@
-import Link from "next/link";
 import GridRails from "@/components/layout/GridRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import TransitionLink from "@/components/layout/TransitionLink";
+import { siteIdentity, siteLinks } from "@/lib/site";
 
 export const metadata = {
   title: "Contact",
-  description:
-    "Contact Avrum about business websites, frontend implementation, inquiry flows, ecommerce support, and production web work.",
+  description: `Contact ${siteIdentity.name} about business websites, frontend implementation, inquiry flows, ecommerce support, and production web work.`,
 };
-
-const contactEmail = "your.email@example.com";
 
 const briefChecklist = [
   "Business or project context",
@@ -53,10 +51,10 @@ function ContactBody() {
             <RowLabel>Email</RowLabel>
 
             <a
-              href={`mailto:${contactEmail}`}
+              href={siteLinks.email}
               className="mt-4 block w-fit max-w-full break-words text-[clamp(1.85rem,4.4vw,4.35rem)] font-semibold leading-[0.94] tracking-[-0.075em] text-[#171614] transition hover:text-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
             >
-              {contactEmail}
+              {siteIdentity.email}
             </a>
           </div>
 
@@ -99,19 +97,19 @@ function ContactBody() {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-x-7 gap-y-4">
-              <Link
+              <TransitionLink
                 href="/work"
                 className="border-b border-[#171614]/30 pb-1 text-sm font-semibold transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
               >
                 View work ↗
-              </Link>
+              </TransitionLink>
 
-              <Link
+              <TransitionLink
                 href="/about"
                 className="border-b border-[#171614]/30 pb-1 text-sm font-semibold transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
               >
                 About ↗
-              </Link>
+              </TransitionLink>
             </div>
           </div>
         </div>

@@ -1,12 +1,13 @@
-import Link from "next/link";
 import GridRails from "@/components/layout/GridRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import TransitionLink from "@/components/layout/TransitionLink";
 import ProjectPlate from "@/components/work/ProjectPlate";
 import { projects } from "@/lib/projects";
+import { siteIdentity } from "@/lib/site";
 
 export const metadata = {
-  title: "Work — Avrum",
+  title: `Work — ${siteIdentity.name}`,
   description:
     "A focused archive of business websites, ecommerce flows, hospitality marketing, agency systems, and production-ready frontend work.",
 };
@@ -58,7 +59,10 @@ export default function WorkPage() {
                   {project.number}
                 </p>
                 <p className="max-w-[320px] text-right text-[11px] font-bold uppercase leading-[1.4] tracking-[0.18em] text-[#6f562e]">
-                  {project.label}
+                  <span className="block">{project.label}</span>
+                  <span className="mt-1 block text-[#8a6f3e]">
+                    {project.href ? "Case study" : "Project summary"}
+                  </span>
                 </p>
               </div>
 
@@ -68,12 +72,12 @@ export default function WorkPage() {
                 <div className="flex h-full flex-col">
                   <h3 className="max-w-[620px] text-[clamp(3rem,6vw,6.5rem)] font-semibold leading-[0.84] tracking-[-0.082em]">
                     {project.href ? (
-                      <Link
+                      <TransitionLink
                         href={project.href}
                         className="outline-none transition-colors duration-200 hover:text-[#5b4a2f] focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5] motion-reduce:transition-none"
                       >
                         {project.title}
-                      </Link>
+                      </TransitionLink>
                     ) : (
                       project.title
                     )}

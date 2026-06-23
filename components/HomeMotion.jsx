@@ -260,6 +260,114 @@ function animateContact(section) {
     );
 }
 
+function animateHero(hero) {
+  const rails = hero.querySelectorAll("[data-rail-line]");
+  const eyebrow = hero.querySelector("[data-hero-eyebrow]");
+  const titleLines = hero.querySelectorAll("[data-hero-title-line]");
+  const copy = hero.querySelector("[data-hero-copy]");
+  const cta = hero.querySelector("[data-hero-cta]");
+  const line = hero.querySelector("[data-line]");
+  const marks = hero.querySelectorAll("[data-hero-mark]");
+
+  gsap.set(rails, {
+    autoAlpha: 0,
+    scaleY: 0,
+    transformOrigin: "top",
+  });
+  gsap.set(eyebrow, { autoAlpha: 0, y: 10 });
+  gsap.set(titleLines, {
+    autoAlpha: 1,
+    yPercent: 24,
+    clipPath: "inset(0% 0% 100% 0%)",
+  });
+  gsap.set(copy, {
+    autoAlpha: 0,
+    y: 12,
+    clipPath: "inset(0% 0% 24% 0%)",
+  });
+  gsap.set(cta, { autoAlpha: 0, y: 8 });
+  gsap.set(line, {
+    autoAlpha: 0,
+    scaleX: 0,
+    transformOrigin: "left center",
+  });
+  gsap.set(marks, { autoAlpha: 0, y: 8 });
+
+  const timeline = gsap.timeline({ delay: 0.1 });
+
+  timeline
+    .to(rails, {
+      autoAlpha: 1,
+      scaleY: 1,
+      duration: 0.95,
+      ease: "power3.out",
+      stagger: 0.04,
+    })
+    .to(
+      eyebrow,
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.55,
+        ease: "power3.out",
+      },
+      0.12,
+    )
+    .to(
+      titleLines,
+      {
+        yPercent: 0,
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 0.95,
+        ease: "expo.out",
+        stagger: 0.15,
+      },
+      0.2,
+    )
+    .to(
+      copy,
+      {
+        autoAlpha: 1,
+        y: 0,
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 0.6,
+        ease: "power3.out",
+      },
+      0.8,
+    )
+    .to(
+      line,
+      {
+        autoAlpha: 1,
+        scaleX: 1,
+        duration: 0.65,
+        ease: "power3.out",
+      },
+      1.05,
+    )
+    .to(
+      marks,
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.45,
+        ease: "power3.out",
+        stagger: 0.08,
+      },
+      1.15,
+    )
+    .to(
+      cta,
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.5,
+        ease: "power3.out",
+      },
+      1.5,
+    );
+}
+
 export default function HomeMotion() {
   useGSAP(() => {
     const root = document.querySelector("[data-motion-root]");
@@ -278,67 +386,7 @@ export default function HomeMotion() {
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const reveals = hero.querySelectorAll("[data-reveal]");
-      const headlineLines = hero.querySelectorAll("[data-hero-line]");
-      const lines = hero.querySelectorAll("[data-line]");
-      const rows = hero.querySelectorAll("[data-row]");
-
-      gsap.set(reveals, { autoAlpha: 0, y: 16 });
-      gsap.set(headlineLines, {
-        autoAlpha: 0,
-        y: 42,
-        filter: "blur(8px)",
-      });
-      gsap.set(lines, {
-        autoAlpha: 0,
-        scaleX: 0,
-        transformOrigin: "left center",
-      });
-      gsap.set(rows, { autoAlpha: 0, y: 12 });
-
-      const timeline = gsap.timeline();
-
-      timeline
-        .to(reveals, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: 0.06,
-        })
-        .to(
-          headlineLines,
-          {
-            autoAlpha: 1,
-            y: 0,
-            filter: "blur(0px)",
-            duration: 1,
-            ease: "expo.out",
-            stagger: 0.08,
-          },
-          "-=0.18",
-        )
-        .to(
-          lines,
-          {
-            autoAlpha: 1,
-            scaleX: 1,
-            duration: 0.85,
-            ease: "power3.out",
-          },
-          "-=0.22",
-        )
-        .to(
-          rows,
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.6,
-            ease: "power3.out",
-            stagger: 0.06,
-          },
-          "-=0.36",
-        );
+      animateHero(hero);
 
       if (work) {
         animateSelectedWork(work);

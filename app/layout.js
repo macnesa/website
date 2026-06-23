@@ -1,4 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import PageTransitionProvider from "@/components/layout/PageTransition";
+import { siteIdentity } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Avrum — Web Developer",
+  title: `${siteIdentity.name} — ${siteIdentity.role}`,
   description:
     "Web developer working across business websites, frontend implementation, inquiry flow, SEO, deployment, and production web operations.",
 };
@@ -30,9 +32,12 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <PageTransitionProvider>{children}</PageTransitionProvider>
+      </body>
     </html>
   );
 }

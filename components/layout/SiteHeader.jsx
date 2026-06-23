@@ -1,4 +1,5 @@
-import Link from "next/link";
+import TransitionLink from "@/components/layout/TransitionLink";
+import { siteIdentity } from "@/lib/site";
 
 const navItems = [
   { key: "home", label: "Home", href: "/" },
@@ -8,7 +9,7 @@ const navItems = [
 ];
 
 const subtitles = {
-  home: "Web Developer",
+  home: siteIdentity.role,
   work: "Work archive",
   about: "About",
   contact: "Contact",
@@ -34,23 +35,23 @@ export default function SiteHeader({ active }) {
       </a>
 
       <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <Link
+        <TransitionLink
           href="/"
           className="flex min-w-0 items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171614] text-sm font-semibold tracking-[-0.05em] text-[#f4efe5]">
-            AV
+            {siteIdentity.initials}
           </span>
 
           <span className="hidden sm:block">
             <span className="block text-sm font-semibold leading-none tracking-[-0.03em] text-[#171614]">
-              Avrum
+              {siteIdentity.name}
             </span>
             <span className="mt-1 block text-xs leading-none text-[#6f6a60]">
               {subtitles[active] ?? subtitles.home}
             </span>
           </span>
-        </Link>
+        </TransitionLink>
 
         <nav
           aria-label="Primary navigation"
@@ -66,18 +67,18 @@ export default function SiteHeader({ active }) {
                 {item.label}
               </span>
             ) : (
-              <Link
+              <TransitionLink
                 key={item.key}
                 href={item.href}
                 className="text-sm text-[#6f6a60] transition hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
               >
                 {item.label}
-              </Link>
+              </TransitionLink>
             ),
           )}
         </nav>
 
-        <Link
+        <TransitionLink
           href={cta.href}
           className={
             cta.outlined
@@ -86,7 +87,7 @@ export default function SiteHeader({ active }) {
           }
         >
           {cta.label}
-        </Link>
+        </TransitionLink>
       </div>
     </header>
   );

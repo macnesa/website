@@ -1,9 +1,10 @@
-import Link from "next/link";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import TransitionLink from "@/components/layout/TransitionLink";
+import { siteIdentity } from "@/lib/site";
 
 export const metadata = {
-  title: "Alraimi Group Case Study — Avrum",
+  title: `Alraimi Group Case Study — ${siteIdentity.name}`,
   description:
     "A B2B lead-generation website that turns manufacturing service interest into structured production inquiries.",
 };
@@ -310,12 +311,12 @@ export default function AlraimiCaseStudyPage() {
               production brief without pretending to be a full production
               management platform.
             </p>
-            <Link
+            <TransitionLink
               href="/work"
               className="mt-9 inline-flex border-b border-[#171614]/30 pb-1 text-sm font-semibold transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
             >
               Return to work archive ↗
-            </Link>
+            </TransitionLink>
           </div>
         </div>
       </section>

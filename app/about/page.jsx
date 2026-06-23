@@ -1,12 +1,12 @@
-import Link from "next/link";
 import GridRails from "@/components/layout/GridRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import TransitionLink from "@/components/layout/TransitionLink";
+import { siteIdentity } from "@/lib/site";
 
 export const metadata = {
   title: "About",
-  description:
-    "About Avrum's path from visual design into frontend systems, production software, and business websites built to work.",
+  description: `About ${siteIdentity.name}'s path from visual design into frontend systems, production software, and business websites built to work.`,
 };
 
 const origin = [
@@ -248,19 +248,19 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4">
-              <Link
+              <TransitionLink
                 href="/work"
                 className="border-b border-[#171614]/30 pb-1 text-sm font-semibold transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
               >
                 View work ↗
-              </Link>
+              </TransitionLink>
 
-              <Link
+              <TransitionLink
                 href="/contact"
                 className="border-b border-[#171614]/30 pb-1 text-sm font-semibold transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
               >
                 Contact ↗
-              </Link>
+              </TransitionLink>
             </div>
           </div>
         </div>
