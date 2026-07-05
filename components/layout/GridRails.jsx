@@ -2,7 +2,7 @@ export default function GridRails() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0"
+      className="pointer-events-none absolute inset-0 hidden sm:block"
     >
       <div
         data-rail-line=""

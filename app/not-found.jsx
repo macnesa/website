@@ -39,7 +39,7 @@ export default function NotFound() {
 
                 <TransitionLink
                   href="/work"
-                  className="inline-flex border-b border-[#171614]/25 pb-1 text-sm font-semibold tracking-[-0.01em] text-[#171614] transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+                  className="inline-flex border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold tracking-[-0.01em] text-[#171614] transition hover:border-[#171614]/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
                 >
                   View work
                 </TransitionLink>

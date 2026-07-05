@@ -92,46 +92,44 @@ export default function AboutPage() {
     >
       <SiteHeader active="about" />
 
-      <section className="relative border-b border-[#171614]/10 py-[clamp(72px,9vw,132px)]">
-  <GridRails />
-
-  <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8a6f3e]">
-      About
-    </p>
-
-    <h1 className="mt-6 max-w-[1120px] text-pretty text-[clamp(4.2rem,10.2vw,10.5rem)] font-semibold leading-[0.84] tracking-[-0.088em]">
-      I started with visuals. I stayed for systems.
-    </h1>
-
-    <div className="mt-[clamp(3.5rem,7vw,6.5rem)] border-t border-[#171614]/15 pt-7">
-      <p className="max-w-[820px] text-pretty text-[clamp(1.25rem,1.9vw,1.75rem)] leading-[1.42] tracking-[-0.035em] text-[#625d55]">
-        Before code, I was drawn to layout, color, shape, and the feeling of
-        making something look right. Programming came later, when static
-        visuals no longer felt enough — I wanted interfaces to move, respond,
-        and become something people could actually use.
-      </p>
-    </div>
-  </div>
-</section>
-
-      <section className="relative border-b border-[#171614]/10 py-[clamp(56px,8vw,108px)]">
+      <section className="relative border-b border-[#171614]/[0.05] py-16 sm:py-[clamp(72px,9vw,132px)]">
         <GridRails />
 
-        <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
+        <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8a6f3e]">
+            About
+          </p>
+
+          <h1 className="mt-6 max-w-[1120px] text-pretty text-[clamp(3.35rem,15vw,4.5rem)] font-semibold leading-[0.9] tracking-[-0.078em] sm:text-[clamp(4.2rem,10.2vw,10.5rem)] sm:leading-[0.84] sm:tracking-[-0.088em]">
+            I started with visuals. I stayed for systems.
+          </h1>
+
+          <div className="mt-9 border-t border-[#171614]/[0.06] pt-6 sm:mt-[clamp(3.5rem,7vw,6.5rem)] sm:pt-7">
+            <p className="max-w-[820px] text-pretty text-[1.22rem] leading-[1.52] tracking-[-0.032em] text-[#4f4a43] sm:text-[clamp(1.25rem,1.9vw,1.75rem)] sm:leading-[1.42] sm:text-[#625d55]">
+              Before code, I was drawn to layout, color, shape, and the feeling
+              of making something look right. Programming came later, when
+              static visuals no longer felt enough — I wanted interfaces to
+              move, respond, and become something people could actually use.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative border-b border-[#171614]/[0.05] py-12 sm:py-[clamp(56px,8vw,108px)]">
+        <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 px-5 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
           <SectionLabel number="01">From design to code</SectionLabel>
 
           <div>
-            <p className="max-w-[860px] text-pretty text-[clamp(1.4rem,2.6vw,2.55rem)] font-medium leading-[1.2] tracking-[-0.045em]">
+            <p className="max-w-[860px] text-pretty text-[1.55rem] font-medium leading-[1.24] tracking-[-0.04em] sm:text-[clamp(1.4rem,2.6vw,2.55rem)] sm:leading-[1.2] sm:tracking-[-0.045em]">
               Design taught me to see hierarchy. Programming taught me to make
               that hierarchy work.
             </p>
 
-            <div className="mt-[clamp(2.5rem,5vw,4.5rem)] border-t border-[#171614]/15">
+            <div className="mt-8 sm:mt-[clamp(2.5rem,5vw,4.5rem)]">
               {origin.map((item) => (
                 <article
                   key={item.title}
-                  className="grid gap-3 border-b border-[#171614]/15 py-6 sm:grid-cols-[64px_180px_1fr] sm:gap-5"
+                  className="grid gap-2 py-4 sm:grid-cols-[64px_180px_1fr] sm:gap-5 sm:py-6"
                 >
                   <p className="text-sm font-semibold tabular-nums text-[#8a6f3e]">
                     {item.number}
@@ -141,7 +139,7 @@ export default function AboutPage() {
                     {item.title}
                   </h3>
 
-                  <p className="max-w-[680px] text-base leading-7 text-[#625d55]">
+                  <p className="max-w-[680px] text-[1.04rem] leading-7 text-[#4f4a43] sm:text-base sm:text-[#625d55]">
                     {item.detail}
                   </p>
                 </article>
@@ -151,17 +149,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative border-b border-[#171614]/10 py-[clamp(56px,8vw,108px)]">
-        <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
+      <section className="relative border-b border-[#171614]/[0.05] py-12 sm:py-[clamp(56px,8vw,108px)]">
+        <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-5 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
           <SectionLabel number="02">
             Where the discipline came from
           </SectionLabel>
 
-          <div className="border-t border-[#171614]/15">
+          <div>
             {background.map((record) => (
               <article
                 key={record.role}
-                className="grid gap-5 border-b border-[#171614]/15 py-7 sm:grid-cols-[64px_minmax(190px,0.5fr)_minmax(0,1fr)] sm:gap-6"
+                className="grid gap-4 py-5 sm:grid-cols-[64px_minmax(190px,0.5fr)_minmax(0,1fr)] sm:gap-6 sm:py-7"
               >
                 <p className="text-sm font-semibold tabular-nums text-[#8a6f3e]">
                   {record.number}
@@ -179,7 +177,7 @@ export default function AboutPage() {
                   <p className="mt-1 text-sm text-[#6d6558]">{record.date}</p>
                 </div>
 
-                <p className="max-w-[700px] text-base leading-7 text-[#625d55]">
+                <p className="max-w-[700px] text-[1.04rem] leading-7 text-[#4f4a43] sm:text-base sm:text-[#625d55]">
                   {record.detail}
                 </p>
               </article>
@@ -188,24 +186,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative border-b border-[#171614]/10 py-[clamp(56px,8vw,108px)]">
-        <GridRails />
-
-        <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
+      <section className="relative border-b border-[#171614]/[0.05] py-12 sm:py-[clamp(56px,8vw,108px)]">
+        <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 px-5 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
           <SectionLabel number="03">How that shaped my work</SectionLabel>
 
           <div>
-            <p className="max-w-[880px] text-pretty text-[clamp(1.35rem,2.35vw,2.25rem)] font-medium leading-[1.24] tracking-[-0.042em]">
+            <p className="max-w-[880px] text-pretty text-[1.5rem] font-medium leading-[1.28] tracking-[-0.04em] sm:text-[clamp(1.35rem,2.35vw,2.25rem)] sm:leading-[1.24] sm:tracking-[-0.042em]">
               That background changed how I see websites. A website is not only
               a visual surface. It has to guide people, handle real inputs,
               launch properly, and stay maintainable after release.
             </p>
 
-            <div className="mt-[clamp(2.5rem,5vw,4.5rem)] border-t border-[#171614]/15">
+            <div className="mt-8 sm:mt-[clamp(2.5rem,5vw,4.5rem)]">
               {shapedWork.map((item) => (
                 <article
                   key={item.title}
-                  className="grid gap-3 border-b border-[#171614]/15 py-6 sm:grid-cols-[64px_180px_1fr] sm:gap-5"
+                  className="grid gap-2 py-4 sm:grid-cols-[64px_180px_1fr] sm:gap-5 sm:py-6"
                 >
                   <p className="text-sm font-semibold tabular-nums text-[#8a6f3e]">
                     {item.number}
@@ -215,7 +211,7 @@ export default function AboutPage() {
                     {item.title}
                   </h3>
 
-                  <p className="max-w-[680px] text-base leading-7 text-[#625d55]">
+                  <p className="max-w-[680px] text-[1.04rem] leading-7 text-[#4f4a43] sm:text-base sm:text-[#625d55]">
                     {item.detail}
                   </p>
                 </article>
@@ -230,18 +226,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-[clamp(56px,7vw,92px)]">
-        <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-4 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
+      <section className="py-12 sm:py-[clamp(56px,7vw,92px)]">
+        <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-5 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:px-8">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8a6f3e]">
             Next step
           </p>
 
-          <div className="border-t border-[#171614]/20 pt-6">
-            <p className="max-w-[860px] text-pretty text-[clamp(1.45rem,2.7vw,2.6rem)] font-medium leading-[1.2] tracking-[-0.042em]">
+          <div className="pt-6">
+            <p className="max-w-[860px] text-pretty text-[1.55rem] font-medium leading-[1.24] tracking-[-0.04em] sm:text-[clamp(1.45rem,2.7vw,2.6rem)] sm:leading-[1.2] sm:tracking-[-0.042em]">
               See the work behind the approach.
             </p>
 
-            <p className="mt-5 max-w-[720px] text-base leading-7 text-[#625d55]">
+            <p className="mt-4 max-w-[720px] text-[1.04rem] leading-7 text-[#4f4a43] sm:mt-5 sm:text-base sm:text-[#625d55]">
               I now apply this background to business websites, frontend
               implementation, inquiry flows, ecommerce support, SEO setup, and
               production support.
@@ -250,14 +246,14 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4">
               <TransitionLink
                 href="/work"
-                className="border-b border-[#171614]/30 pb-1 text-sm font-semibold transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
+                className="border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold transition hover:border-[#171614]/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
               >
                 View work ↗
               </TransitionLink>
 
               <TransitionLink
                 href="/contact"
-                className="border-b border-[#171614]/30 pb-1 text-sm font-semibold transition hover:border-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
+                className="border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold transition hover:border-[#171614]/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e]"
               >
                 Contact ↗
               </TransitionLink>

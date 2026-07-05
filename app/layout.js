@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import PageTransitionProvider from "@/components/layout/PageTransition";
-import { siteIdentity } from "@/lib/site";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import { siteMeta } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,9 +17,37 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: `${siteIdentity.name} — ${siteIdentity.role}`,
-  description:
-    "Web developer working across business websites, frontend implementation, inquiry flow, SEO, deployment, and production web operations.",
+  metadataBase: new URL(siteMeta.url),
+  title: {
+    default: siteMeta.title,
+    template: siteMeta.titleTemplate,
+  },
+  description: siteMeta.description,
+  applicationName: siteMeta.name,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: siteMeta.name,
+    title: siteMeta.title,
+    description: siteMeta.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteMeta.title,
+    description: siteMeta.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport = {
@@ -36,7 +65,9 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body>
-        <PageTransitionProvider>{children}</PageTransitionProvider>
+        <SmoothScroll>
+          <PageTransitionProvider>{children}</PageTransitionProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

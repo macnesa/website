@@ -10,6 +10,40 @@ function scrollTriggerFor(trigger) {
   };
 }
 
+function earlyScrollTriggerFor(trigger) {
+  return {
+    trigger,
+    start: "top 88%",
+    toggleActions: "play none none none",
+  };
+}
+
+function hasTargets(targets) {
+  if (!targets) {
+    return false;
+  }
+
+  if (typeof targets.length === "number") {
+    return targets.length > 0;
+  }
+
+  return true;
+}
+
+function setIfPresent(targets, vars) {
+  if (hasTargets(targets)) {
+    gsap.set(targets, vars);
+  }
+}
+
+function toIfPresent(timeline, targets, vars, position) {
+  if (hasTargets(targets)) {
+    timeline.to(targets, vars, position);
+  }
+
+  return timeline;
+}
+
 function animateSelectedWork(section) {
   const slabs = Array.from(section.querySelectorAll("[data-slab]"));
   const introReveals = Array.from(
@@ -36,19 +70,53 @@ function animateSelectedWork(section) {
   }
 
   slabs.forEach((slab) => {
+    const ledgerRows = Array.from(slab.children).filter((element) =>
+      element.matches("[data-row]"),
+    );
+
+    if (ledgerRows.length > 1) {
+      const lines = slab.querySelectorAll("[data-line]");
+
+      setIfPresent(lines, { autoAlpha: 0 });
+      setIfPresent(ledgerRows, { autoAlpha: 0, y: 16 });
+
+      const timeline = gsap.timeline({
+        scrollTrigger: earlyScrollTriggerFor(slab),
+      });
+
+      if (lines.length) {
+        timeline.to(lines, {
+          autoAlpha: 1,
+          duration: 0.45,
+          ease: "power3.out",
+        });
+      }
+
+      timeline.to(
+        ledgerRows,
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.62,
+          ease: "power3.out",
+          stagger: 0.065,
+        },
+        lines.length ? "-=0.15" : 0,
+      );
+
+      return;
+    }
+
     const lines = slab.querySelectorAll("[data-line]");
     const titles = slab.querySelectorAll("[data-title-mask]");
     const reveals = slab.querySelectorAll("[data-reveal]");
     const rows = slab.querySelectorAll("[data-row]");
 
-    gsap.set(slab, { autoAlpha: 0, y: 28 });
-    gsap.set(lines, { autoAlpha: 0 });
-    gsap.set(titles, { autoAlpha: 0, y: 32 });
-    gsap.set(reveals, { autoAlpha: 0, y: 14 });
-
-    if (rows.length) {
-      gsap.set(rows, { autoAlpha: 0, y: 10 });
-    }
+    setIfPresent(slab, { autoAlpha: 0, y: 28 });
+    setIfPresent(lines, { autoAlpha: 0 });
+    setIfPresent(titles, { autoAlpha: 0, y: 32 });
+    setIfPresent(reveals, { autoAlpha: 0, y: 14 });
+    setIfPresent(rows, { autoAlpha: 0, y: 10 });
 
     const timeline = gsap.timeline({
       scrollTrigger: scrollTriggerFor(slab),
@@ -116,7 +184,7 @@ function animateSelectedWork(section) {
   });
 
   if (additionalRows.length && additionalRowsTrigger) {
-    gsap.set(additionalRows, { autoAlpha: 0, y: 12 });
+    setIfPresent(additionalRows, { autoAlpha: 0, y: 12 });
 
     gsap.to(additionalRows, {
       autoAlpha: 1,
@@ -134,42 +202,43 @@ function animateCapabilities(section) {
   const lines = section.querySelectorAll("[data-line]");
   const rows = section.querySelectorAll("[data-row]");
 
-  gsap.set(reveals, { autoAlpha: 0, y: 16 });
-  gsap.set(lines, { autoAlpha: 0 });
-  gsap.set(rows, { autoAlpha: 0, y: 14 });
+  setIfPresent(reveals, { autoAlpha: 0, y: 16 });
+  setIfPresent(lines, { autoAlpha: 0 });
+  setIfPresent(rows, { autoAlpha: 0, y: 14 });
 
   const timeline = gsap.timeline({
     scrollTrigger: scrollTriggerFor(section),
   });
 
-  timeline
-    .to(reveals, {
+  toIfPresent(timeline, reveals, {
+    autoAlpha: 1,
+    y: 0,
+    duration: 0.7,
+    ease: "power3.out",
+    stagger: 0.06,
+  });
+  toIfPresent(
+    timeline,
+    lines,
+    {
+      autoAlpha: 1,
+      duration: 0.5,
+      ease: "power3.out",
+    },
+    "-=0.15",
+  );
+  toIfPresent(
+    timeline,
+    rows,
+    {
       autoAlpha: 1,
       y: 0,
-      duration: 0.7,
+      duration: 0.6,
       ease: "power3.out",
-      stagger: 0.06,
-    })
-    .to(
-      lines,
-      {
-        autoAlpha: 1,
-        duration: 0.5,
-        ease: "power3.out",
-      },
-      "-=0.15",
-    )
-    .to(
-      rows,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-      },
-      "-=0.2",
-    );
+      stagger: 0.07,
+    },
+    "-=0.2",
+  );
 }
 
 function animateBackground(section) {
@@ -177,43 +246,44 @@ function animateBackground(section) {
   const paragraphs = section.querySelectorAll("p[data-reveal]");
   const rows = section.querySelectorAll("[data-row]");
 
-  gsap.set(headings, { autoAlpha: 0, y: 18 });
-  gsap.set(paragraphs, { autoAlpha: 0, y: 16 });
-  gsap.set(rows, { autoAlpha: 0, y: 10 });
+  setIfPresent(headings, { autoAlpha: 0, y: 18 });
+  setIfPresent(paragraphs, { autoAlpha: 0, y: 16 });
+  setIfPresent(rows, { autoAlpha: 0, y: 10 });
 
   const timeline = gsap.timeline({
     scrollTrigger: scrollTriggerFor(section),
   });
 
-  timeline
-    .to(headings, {
+  toIfPresent(timeline, headings, {
+    autoAlpha: 1,
+    y: 0,
+    duration: 0.7,
+    ease: "power3.out",
+  });
+  toIfPresent(
+    timeline,
+    paragraphs,
+    {
       autoAlpha: 1,
       y: 0,
       duration: 0.7,
       ease: "power3.out",
-    })
-    .to(
-      paragraphs,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "power3.out",
-        stagger: 0.07,
-      },
-      "-=0.2",
-    )
-    .to(
-      rows,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.55,
-        ease: "power3.out",
-        stagger: 0.055,
-      },
-      "-=0.25",
-    );
+      stagger: 0.07,
+    },
+    "-=0.2",
+  );
+  toIfPresent(
+    timeline,
+    rows,
+    {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.55,
+      ease: "power3.out",
+      stagger: 0.055,
+    },
+    "-=0.25",
+  );
 }
 
 function animateContact(section) {
@@ -221,43 +291,44 @@ function animateContact(section) {
   const reveals = section.querySelectorAll("[data-reveal]");
   const rows = section.querySelectorAll("[data-row]");
 
-  gsap.set(titles, { autoAlpha: 0, y: 28 });
-  gsap.set(reveals, { autoAlpha: 0, y: 16 });
-  gsap.set(rows, { autoAlpha: 0, y: 10 });
+  setIfPresent(titles, { autoAlpha: 0, y: 28 });
+  setIfPresent(reveals, { autoAlpha: 0, y: 16 });
+  setIfPresent(rows, { autoAlpha: 0, y: 10 });
 
   const timeline = gsap.timeline({
     scrollTrigger: scrollTriggerFor(section),
   });
 
-  timeline
-    .to(titles, {
+  toIfPresent(timeline, titles, {
+    autoAlpha: 1,
+    y: 0,
+    duration: 0.85,
+    ease: "expo.out",
+  });
+  toIfPresent(
+    timeline,
+    reveals,
+    {
       autoAlpha: 1,
       y: 0,
-      duration: 0.85,
-      ease: "expo.out",
-    })
-    .to(
-      reveals,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "power3.out",
-        stagger: 0.06,
-      },
-      "-=0.35",
-    )
-    .to(
-      rows,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.55,
-        ease: "power3.out",
-        stagger: 0.05,
-      },
-      "-=0.25",
-    );
+      duration: 0.7,
+      ease: "power3.out",
+      stagger: 0.06,
+    },
+    "-=0.35",
+  );
+  toIfPresent(
+    timeline,
+    rows,
+    {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.55,
+      ease: "power3.out",
+      stagger: 0.05,
+    },
+    "-=0.25",
+  );
 }
 
 function animateHero(hero) {
@@ -269,103 +340,108 @@ function animateHero(hero) {
   const line = hero.querySelector("[data-line]");
   const marks = hero.querySelectorAll("[data-hero-mark]");
 
-  gsap.set(rails, {
+  setIfPresent(rails, {
     autoAlpha: 0,
     scaleY: 0,
     transformOrigin: "top",
   });
-  gsap.set(eyebrow, { autoAlpha: 0, y: 10 });
-  gsap.set(titleLines, {
+  setIfPresent(eyebrow, { autoAlpha: 0, y: 10 });
+  setIfPresent(titleLines, {
     autoAlpha: 1,
     yPercent: 24,
     clipPath: "inset(0% 0% 100% 0%)",
   });
-  gsap.set(copy, {
+  setIfPresent(copy, {
     autoAlpha: 0,
     y: 12,
     clipPath: "inset(0% 0% 24% 0%)",
   });
-  gsap.set(cta, { autoAlpha: 0, y: 8 });
-  gsap.set(line, {
+  setIfPresent(cta, { autoAlpha: 0, y: 8 });
+  setIfPresent(line, {
     autoAlpha: 0,
     scaleX: 0,
     transformOrigin: "left center",
   });
-  gsap.set(marks, { autoAlpha: 0, y: 8 });
+  setIfPresent(marks, { autoAlpha: 0, y: 8 });
 
   const timeline = gsap.timeline({ delay: 0.1 });
 
-  timeline
-    .to(rails, {
+  toIfPresent(timeline, rails, {
+    autoAlpha: 1,
+    scaleY: 1,
+    duration: 0.95,
+    ease: "power3.out",
+    stagger: 0.04,
+  });
+  toIfPresent(
+    timeline,
+    eyebrow,
+    {
       autoAlpha: 1,
-      scaleY: 1,
-      duration: 0.95,
+      y: 0,
+      duration: 0.55,
       ease: "power3.out",
-      stagger: 0.04,
-    })
-    .to(
-      eyebrow,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.55,
-        ease: "power3.out",
-      },
-      0.12,
-    )
-    .to(
-      titleLines,
-      {
-        yPercent: 0,
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: 0.95,
-        ease: "expo.out",
-        stagger: 0.15,
-      },
-      0.2,
-    )
-    .to(
-      copy,
-      {
-        autoAlpha: 1,
-        y: 0,
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: 0.6,
-        ease: "power3.out",
-      },
-      0.8,
-    )
-    .to(
-      line,
-      {
-        autoAlpha: 1,
-        scaleX: 1,
-        duration: 0.65,
-        ease: "power3.out",
-      },
-      1.05,
-    )
-    .to(
-      marks,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.45,
-        ease: "power3.out",
-        stagger: 0.08,
-      },
-      1.15,
-    )
-    .to(
-      cta,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.5,
-        ease: "power3.out",
-      },
-      1.5,
-    );
+    },
+    0.12,
+  );
+  toIfPresent(
+    timeline,
+    titleLines,
+    {
+      yPercent: 0,
+      clipPath: "inset(0% 0% 0% 0%)",
+      duration: 0.95,
+      ease: "expo.out",
+      stagger: 0.15,
+    },
+    0.2,
+  );
+  toIfPresent(
+    timeline,
+    copy,
+    {
+      autoAlpha: 1,
+      y: 0,
+      clipPath: "inset(0% 0% 0% 0%)",
+      duration: 0.6,
+      ease: "power3.out",
+    },
+    0.8,
+  );
+  toIfPresent(
+    timeline,
+    line,
+    {
+      autoAlpha: 1,
+      scaleX: 1,
+      duration: 0.65,
+      ease: "power3.out",
+    },
+    1.05,
+  );
+  toIfPresent(
+    timeline,
+    marks,
+    {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.45,
+      ease: "power3.out",
+      stagger: 0.08,
+    },
+    1.15,
+  );
+  toIfPresent(
+    timeline,
+    cta,
+    {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.5,
+      ease: "power3.out",
+    },
+    1.5,
+  );
 }
 
 export default function HomeMotion() {

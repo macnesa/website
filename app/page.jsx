@@ -1,8 +1,10 @@
 import HomeMotion from "@/components/HomeMotion";
+import HeroSignalField from "@/components/home/HeroSignalField";
 import GridRails from "@/components/layout/GridRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
+import { projectImages } from "@/lib/projects";
 import { siteIdentity } from "@/lib/site";
 
 export default function Home() {
@@ -41,12 +43,13 @@ function Hero() {
       id="top"
       data-hero=""
       data-section="hero"
-      className="relative min-h-[calc(100svh-72px)] overflow-hidden border-b border-[#171614]/[0.035]"
+      className="relative overflow-hidden border-b border-[#171614]/[0.035] sm:min-h-[calc(100svh-72px)]"
     >
       <GridRails />
+      <HeroSignalField />
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-72px)] w-full max-w-[1440px] flex-col px-4 py-[clamp(60px,7.5vw,104px)] sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-5 py-10 sm:min-h-[calc(100svh-72px)] sm:px-6 sm:py-[clamp(60px,7.5vw,104px)] lg:px-8">
+        <div className="grid gap-7 sm:gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
           <p
             data-reveal=""
             data-hero-eyebrow=""
@@ -55,7 +58,7 @@ function Hero() {
             {hero.eyebrow}
           </p>
 
-          <div className="max-w-[420px] lg:justify-self-end">
+          <div className="hidden max-w-[420px] sm:block lg:justify-self-end">
             <p
               data-reveal=""
               data-hero-copy=""
@@ -67,7 +70,7 @@ function Hero() {
             <div
               data-reveal=""
               data-hero-cta=""
-              className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center"
+              className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:gap-4"
             >
               <a
                 href="#work"
@@ -86,7 +89,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="mt-auto pt-[clamp(3.75rem,8.5vw,8rem)]">
+        <div className="pt-9 sm:mt-auto sm:pt-[clamp(3.75rem,8.5vw,8rem)]">
           <h1
             data-hero-title=""
             className="max-w-none text-[clamp(5rem,22vw,8.5rem)] font-semibold uppercase leading-[0.84] tracking-[-0.095em] text-[#171614] sm:text-[clamp(5.8rem,17.6vw,18rem)] sm:leading-[0.78] sm:tracking-[-0.11em] lg:leading-[0.77]"
@@ -108,21 +111,53 @@ function Hero() {
           </h1>
         </div>
 
+        <div className="mt-6 sm:hidden">
+          <p
+            data-reveal=""
+            data-hero-copy=""
+            className="text-pretty text-[1.22rem] leading-[1.52] tracking-[-0.034em] text-[#3f3a34]"
+          >
+            {hero.body}
+          </p>
+
+          <div
+            data-reveal=""
+            data-hero-cta=""
+            className="mt-6 flex flex-col gap-3"
+          >
+            <a
+              href="#work"
+              className="inline-flex w-fit min-w-[13.75rem] items-center justify-center rounded-full bg-[#171614] px-7 py-3.5 text-[15px] font-semibold text-[#f4efe5] transition hover:bg-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+            >
+              {hero.primaryCta}
+            </a>
+
+            <a
+              href="#contact"
+              className="text-sm font-medium text-[#5f5a52] underline decoration-[#171614]/20 underline-offset-4 transition hover:text-[#171614] hover:decoration-[#171614]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+            >
+              {hero.secondaryCta}
+            </a>
+          </div>
+        </div>
+
         <div
           data-line=""
-          className="mt-[clamp(2.25rem,4.5vw,4rem)] border-t border-[#171614]/[0.05] pt-5"
+          className="mt-5 border-t border-[#171614]/[0.05] pt-3 sm:mt-[clamp(2.25rem,4.5vw,4rem)] sm:pt-5"
         >
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-3 gap-0 md:gap-4">
             {marks.map((mark, index) => (
               <div
                 key={mark}
                 data-row=""
                 data-hero-mark=""
-                className="flex items-center justify-between gap-4 border-b border-[#171614]/[0.05] pb-4 md:border-b-0 md:border-r md:pb-0 md:pr-5 last:md:border-r-0"
+                className="flex min-w-0 flex-col gap-2 border-r border-[#171614]/[0.05] pr-3 last:border-r-0 md:flex-row md:items-center md:justify-between md:gap-4 md:pr-5"
               >
-                <p className="text-sm text-[#625d55]">{mark}</p>
+                <p className="truncate text-[13px] font-medium leading-none text-[#4f4a43] sm:text-sm sm:font-normal">
+                  {mark}
+                </p>
 
-                <p className="text-sm font-semibold text-[#8a6f3e]">
+                <p className="text-[13px] font-bold leading-none text-[#8a6f3e] sm:text-sm sm:font-semibold">
                   0{index + 1}
                 </p>
               </div>
@@ -146,101 +181,54 @@ function SelectedWork() {
     {
       number: "01",
       title: "Alraimi Group",
-      meta: "B2B / Inquiry / Upload / Email",
-      visual: "production",
+      proof:
+        "B2B manufacturing website built around structured inquiry, email delivery, and SEO readiness.",
+      imageUrl: projectImages.alraimi,
       href: "/work/alraimi",
       plateClass: "bg-[#d2bea0] text-[#171614]",
-      plateLineClass: "border-[#171614]/[0.06]",
+      actionLabel: "Open case →",
     },
     {
       number: "02",
       title: "Serenity Phinisi",
-      meta: "Hospitality / Trust / Charter / Inquiry",
-      visual: "hospitality",
-      href: null,
+      proof:
+        "Premium yacht website shaped around atmosphere, responsive layout, and contact flow.",
+      imageUrl: projectImages.serenity,
+      href: "/work/serenity",
       plateClass: "bg-[#9aaead] text-[#14211f]",
-      plateLineClass: "border-[#14211f]/[0.06]",
+      actionLabel: "View project →",
     },
     {
       number: "03",
       title: "Boson Collective",
-      meta: "Agency / Motion / WebGL / CMS",
-      visual: "agency",
+      proof:
+        "Agency website with visual structure, frontend execution, and production support.",
+      imageUrl: projectImages.boson,
       href: null,
       plateClass: "bg-[#15161b] text-[#eee7da]",
-      plateLineClass: "border-[#eee7da]/[0.06]",
+      actionLabel: "View project →",
     },
     {
       number: "04",
       title: "Zodiar Fragrance",
-      meta: "Ecommerce / Shopify / Product / Email",
-      visual: "ecommerce",
+      proof:
+        "Shopify email operations for discovery, post-purchase, and repeat customer flow.",
+      imageUrl: projectImages.zodiar,
       href: null,
       plateClass: "bg-[#c66b39] text-[#fff3df]",
-      plateLineClass: "border-[#fff3df]/[0.06]",
+      actionLabel: "View project →",
     },
   ];
-
-  function ProjectFrame({ project }) {
-    return (
-      <div
-        aria-hidden="true"
-        className={`relative aspect-[16/9] overflow-hidden border ${project.plateLineClass} ${project.plateClass}`}
-      >
-        <div className="absolute inset-x-0 top-[22%] border-t border-current opacity-[0.06]" />
-        <div className="absolute inset-x-0 bottom-[22%] border-t border-current opacity-[0.06]" />
-        <div className="absolute bottom-0 left-[30%] top-0 border-l border-current opacity-[0.06]" />
-        <div className="absolute bottom-0 right-[20%] top-0 border-l border-current opacity-[0.06]" />
-
-        {project.visual === "production" && (
-          <>
-            <div className="absolute left-[30%] right-[20%] top-[50%] border-t border-current opacity-[0.06]" />
-            <div className="absolute left-[30%] top-[50%] h-[20%] border-l border-current opacity-[0.06]" />
-            <div className="absolute left-[52%] top-[50%] h-[20%] border-l border-current opacity-[0.06]" />
-            <div className="absolute right-[20%] top-[50%] h-[20%] border-l border-current opacity-[0.06]" />
-            <div className="absolute left-[35%] top-[34%] h-2 w-2 rounded-full bg-current opacity-45" />
-            <div className="absolute left-[57%] top-[34%] h-2 w-2 rounded-full bg-current opacity-35" />
-          </>
-        )}
-
-        {project.visual === "hospitality" && (
-          <>
-            <div className="absolute -left-[10%] right-[8%] top-[50%] h-[34%] rounded-[50%] border-t border-current opacity-[0.06]" />
-            <div className="absolute left-[10%] -right-[10%] top-[60%] h-[28%] rounded-[50%] border-t border-current opacity-[0.06]" />
-            <div className="absolute right-[24%] top-[28%] h-[15%] w-[15%] rounded-full border border-current opacity-[0.06]" />
-          </>
-        )}
-
-        {project.visual === "agency" && (
-          <>
-            <div className="absolute left-[42%] top-[20%] aspect-square w-[38%] rounded-full border border-[#b66b43]/[0.06]" />
-            <div className="absolute left-[50%] top-[30%] aspect-square w-[23%] rounded-full border border-[#eee7da]/[0.06]" />
-            <div className="absolute left-[60%] top-[43%] h-[7%] w-[7%] rounded-full border border-[#b66b43]/[0.06] bg-[#b66b43]/[0.08]" />
-            <div className="absolute left-[28%] right-[18%] top-1/2 -rotate-[18deg] border-t border-[#eee7da]/[0.06]" />
-          </>
-        )}
-
-        {project.visual === "ecommerce" && (
-          <>
-            <div className="absolute left-[39%] top-[29%] h-[45%] w-[21%] border border-current opacity-[0.06]" />
-            <div className="absolute left-[61%] top-[39%] h-[35%] w-[13%] border border-current opacity-[0.06]" />
-            <div className="absolute left-[28%] right-[20%] top-[64%] border-t border-current opacity-[0.06]" />
-            <div className="absolute left-[44%] top-[21%] h-2 w-2 rounded-full bg-current opacity-45" />
-          </>
-        )}
-      </div>
-    );
-  }
 
   return (
     <section
       id="work"
       data-section="work"
-      className="relative overflow-hidden border-b border-[#171614]/[0.035] py-[clamp(76px,9vw,132px)]"
+      className="relative overflow-hidden border-b border-[#171614]/[0.035] py-12 sm:py-[clamp(76px,9vw,132px)]"
     >
       <GridRails />
 
-      <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1fr_390px] lg:items-end">
           <div>
             <p className="text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#8a6f3e]">
@@ -258,7 +246,7 @@ function SelectedWork() {
           <div className="lg:justify-self-end">
             <p
               data-reveal=""
-              className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52]"
+              className="max-w-[390px] text-pretty text-[1.14rem] leading-[1.58] tracking-[-0.02em] text-[#4f4a43] sm:text-[clamp(1.02rem,1.3vw,1.14rem)] sm:leading-[1.6] sm:text-[#5f5a52]"
             >
               {section.description}
             </p>
@@ -275,17 +263,18 @@ function SelectedWork() {
 
         <div
           data-slab=""
-          className="mt-[clamp(3.5rem,7vw,6rem)] border-y border-[#171614]/[0.065]"
+          className="group/selected mt-8 border-y border-[#171614]/[0.055] sm:mt-[clamp(3.5rem,7vw,6rem)] lg:[&:has(article:focus-within)>article]:opacity-70 lg:[&:has(article:hover)>article]:opacity-70 lg:[&>article:focus-within]:!opacity-100 lg:[&>article:hover]:!opacity-100"
         >
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group/work border-b border-[#171614]/[0.055] last:border-b-0"
+              data-row=""
+              className="group/work border-b border-[#171614]/[0.045] transition-opacity duration-300 ease-out last:border-b-0 motion-reduce:transition-none"
             >
-              <div className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 gap-y-5 py-6 sm:grid-cols-[3.25rem_minmax(0,1fr)] sm:gap-x-5 sm:py-7 lg:grid-cols-[3.75rem_minmax(0,1fr)_clamp(11rem,18vw,16rem)] lg:items-center lg:gap-7 lg:py-6">
+              <div className="grid gap-5 py-6 sm:grid-cols-[3.25rem_minmax(0,1fr)] sm:gap-x-6 sm:py-[clamp(1.25rem,2.6vw,2.25rem)] lg:grid-cols-[4rem_minmax(0,0.9fr)_minmax(18rem,0.52fr)] lg:items-center lg:gap-x-10 xl:grid-cols-[4rem_minmax(0,0.92fr)_minmax(21rem,0.54fr)]">
                 <p
                   data-reveal=""
-                  className="pt-1 text-sm font-semibold leading-none tabular-nums text-[#8a6f3e] lg:pt-0"
+                  className="text-sm font-semibold leading-none tabular-nums text-[#8a6f3e] sm:pt-2 lg:pt-0"
                 >
                   {project.number}
                 </p>
@@ -293,7 +282,7 @@ function SelectedWork() {
                 <div className="min-w-0">
                   <h3
                     data-title-mask=""
-                    className="max-w-[760px] text-[clamp(1.95rem,3.45vw,4.15rem)] font-semibold leading-[0.9] tracking-[-0.072em] text-[#171614]"
+                    className="max-w-[760px] text-[clamp(1.9rem,9vw,2.55rem)] font-semibold leading-[0.9] tracking-[-0.062em] text-[#171614] sm:text-[clamp(2.1rem,4vw,4.85rem)] sm:leading-[0.88] sm:tracking-[-0.068em]"
                   >
                     {project.href ? (
                       <TransitionLink
@@ -309,16 +298,17 @@ function SelectedWork() {
 
                   <p
                     data-reveal=""
-                    className="mt-4 max-w-[620px] truncate text-sm leading-6 tracking-[-0.01em] text-[#625d55]"
-                    title={project.meta}
+                    className="mt-3 max-w-[38rem] text-[1.02rem] font-medium leading-7 tracking-[-0.018em] text-[#4f4a43] sm:mt-4 sm:text-[1.05rem] sm:leading-7 sm:text-[#5f5a52]"
                   >
-                    {project.meta}
+                    {project.proof}
                   </p>
+
+                  <ProjectAction project={project} />
                 </div>
 
                 <div
                   data-reveal=""
-                  className="col-start-2 w-full max-w-[24rem] lg:col-start-auto lg:max-w-none lg:justify-self-end"
+                  className="sm:col-start-2 lg:col-start-auto lg:justify-self-end"
                 >
                   <ProjectFrame project={project} />
                 </div>
@@ -330,7 +320,53 @@ function SelectedWork() {
     </section>
   );
 }
- 
+
+function ProjectAction({ project }) {
+  const className =
+    "mt-5 inline-flex w-fit border-b border-[#171614]/[0.2] pb-1.5 text-base font-semibold tracking-[-0.014em] text-[#171614] transition-colors duration-200 hover:border-[#171614]/[0.32] hover:text-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5] motion-reduce:transition-none lg:text-[15px] lg:border-[#171614]/[0.14] lg:group-hover/work:border-[#171614]/[0.3] lg:group-hover/work:text-[#171614] lg:group-focus-within/work:border-[#171614]/[0.3] lg:group-focus-within/work:text-[#171614]";
+
+  return (
+    <TransitionLink
+      href={project.href ?? "/work"}
+      className={className}
+      aria-label={
+        project.href
+          ? `Open ${project.title} case study`
+          : `View ${project.title} in work archive`
+      }
+    >
+      {project.actionLabel}
+    </TransitionLink>
+  );
+}
+
+function ProjectFrame({ project }) {
+  const frame = (
+    <div
+      className={`relative aspect-[4/3] w-full overflow-hidden ${project.plateClass} lg:min-w-[18rem] xl:min-w-[21rem]`}
+    >
+      <img
+        src={project.imageUrl}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover transition duration-700 ease-out motion-reduce:transition-none lg:group-hover/work:scale-[1.015] lg:group-hover/work:brightness-105 lg:group-focus-within/work:scale-[1.015] lg:group-focus-within/work:brightness-105"
+      />
+    </div>
+  );
+
+  if (!project.href) return frame;
+
+  return (
+    <TransitionLink
+      href={project.href}
+      aria-label={`Open ${project.title}`}
+      className="block outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+    >
+      {frame}
+    </TransitionLink>
+  );
+}
 
 
 
@@ -377,11 +413,11 @@ function Capabilities() {
     <section
       id="capabilities"
       data-section="capabilities"
-      className="relative overflow-hidden border-b border-[#171614]/[0.035] py-[clamp(76px,9vw,132px)]"
+      className="relative overflow-hidden border-b border-[#171614]/[0.035] py-14 sm:py-[clamp(76px,9vw,132px)]"
     >
       <GridRails />
 
-      <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1fr_390px] lg:items-end">
           <div>
             <p className="text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#8a6f3e]">
@@ -398,7 +434,7 @@ function Capabilities() {
 
           <p
             data-reveal=""
-            className="max-w-[390px] text-pretty text-[clamp(1.02rem,1.3vw,1.14rem)] leading-[1.6] tracking-[-0.018em] text-[#5f5a52] lg:justify-self-end"
+            className="max-w-[390px] text-pretty text-[1.1rem] leading-[1.58] tracking-[-0.018em] text-[#4f4a43] sm:text-[clamp(1.02rem,1.3vw,1.14rem)] sm:leading-[1.6] sm:text-[#5f5a52] lg:justify-self-end"
           >
             {section.description}
           </p>
@@ -406,7 +442,7 @@ function Capabilities() {
 
         <div
           data-line=""
-          className="mt-[clamp(3.5rem,7vw,6rem)] border-y border-[#171614]/[0.05]"
+          className="mt-10 border-y border-[#171614]/[0.05] sm:mt-[clamp(3.5rem,7vw,6rem)]"
         >
           <div className="grid gap-0 md:grid-cols-2 lg:grid-cols-4">
             {capabilities.map((capability, index) => {
@@ -419,7 +455,7 @@ function Capabilities() {
                 <article
                   key={capability.title}
                   data-row=""
-                  className={`py-7 lg:py-8 ${
+                  className={`py-5 sm:py-7 lg:py-8 ${
                     !isLast ? "border-b border-[#171614]/[0.05]" : ""
                   } ${
                     isTabletTopRow
@@ -439,11 +475,11 @@ function Capabilities() {
                     {capability.number}
                   </p>
 
-                  <h3 className="mt-7 text-[clamp(1.75rem,2.7vw,2.65rem)] font-semibold leading-[0.94] tracking-[-0.052em] text-[#171614]">
+                  <h3 className="mt-4 text-[clamp(1.75rem,2.7vw,2.65rem)] font-semibold leading-[0.94] tracking-[-0.052em] text-[#171614] sm:mt-7">
                     {capability.title}
                   </h3>
 
-                  <p className="mt-5 max-w-[310px] text-sm leading-6 text-[#625d55]">
+                  <p className="mt-3 max-w-[330px] text-base leading-7 tracking-[-0.012em] text-[#3f3a34] sm:mt-5 sm:max-w-[320px] sm:text-[15px] sm:leading-7 sm:text-[#4f4a43]">
                     {capability.scope}
                   </p>
                 </article>
@@ -486,11 +522,11 @@ function Background() {
     <section
       id="background"
       data-section="background"
-      className="relative overflow-hidden border-b border-[#171614]/[0.035] py-[clamp(72px,8.5vw,120px)]"
+      className="relative overflow-hidden border-b border-[#171614]/[0.035] py-14 sm:py-[clamp(72px,8.5vw,120px)]"
     >
       <GridRails />
 
-      <div className="relative mx-auto grid w-full max-w-[1440px] gap-[clamp(3rem,8vw,6rem)] px-4 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:px-8">
+      <div className="relative mx-auto grid w-full max-w-[1440px] gap-8 px-5 sm:gap-[clamp(3rem,8vw,6rem)] sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:px-8">
         <div>
           <p className="text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#8a6f3e]">
             {background.eyebrow}
@@ -505,30 +541,30 @@ function Background() {
         </div>
 
         <div>
-          <div className="grid gap-5 border-t border-[#171614]/[0.05] pt-5">
+          <div className="grid gap-4 border-t border-[#171614]/[0.05] pt-5 sm:gap-5">
             {background.paragraphs.map((paragraph) => (
               <p
                 key={paragraph}
                 data-reveal=""
-                className="m-0 max-w-[780px] text-pretty text-[clamp(1.04rem,1.35vw,1.18rem)] leading-[1.62] tracking-[-0.02em] text-[#625d55]"
+                className="m-0 max-w-[780px] text-pretty text-[1.08rem] leading-[1.68] tracking-[-0.02em] text-[#4f4a43] sm:text-[clamp(1.04rem,1.35vw,1.18rem)] sm:leading-[1.62] sm:text-[#625d55]"
               >
                 {paragraph}
               </p>
             ))}
           </div>
 
-          <div className="mt-[clamp(2.75rem,5vw,4.25rem)] border-t border-[#171614]/[0.05]">
+          <div className="mt-8 border-t border-[#171614]/[0.05] sm:mt-[clamp(2.75rem,5vw,4.25rem)]">
             {records.map((record) => (
               <div
                 key={record.label}
                 data-row=""
-                className="grid gap-3 border-b border-[#171614]/[0.05] py-4 sm:grid-cols-[170px_1fr]"
+                className="grid gap-3 border-b border-[#171614]/[0.05] py-5 sm:grid-cols-[170px_1fr]"
               >
-                <p className="m-0 text-[11px] font-bold uppercase leading-6 tracking-[0.16em] text-[#6d6558]">
+                <p className="m-0 text-[11px] font-bold uppercase leading-5 tracking-[0.15em] text-[#5f584e] sm:text-xs sm:leading-6">
                   {record.label}
                 </p>
 
-                <p className="m-0 max-w-[720px] text-sm font-medium leading-6 text-[#171614]">
+                <p className="m-0 max-w-[720px] text-base font-medium leading-7 tracking-[-0.01em] text-[#171614] sm:text-[15px] sm:leading-7">
                   {record.value}
                 </p>
               </div>
