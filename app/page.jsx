@@ -204,7 +204,7 @@ function SelectedWork() {
       proof:
         "Agency website with visual structure, frontend execution, and production support.",
       imageUrl: projectImages.boson,
-      href: null,
+      href: "/work/boson",
       plateClass: "bg-[#15161b] text-[#eee7da]",
       actionLabel: "View project →",
     },
@@ -214,7 +214,7 @@ function SelectedWork() {
       proof:
         "Shopify email operations for discovery, post-purchase, and repeat customer flow.",
       imageUrl: projectImages.zodiar,
-      href: null,
+      href: "/work/zodiar",
       plateClass: "bg-[#c66b39] text-[#fff3df]",
       actionLabel: "View project →",
     },
