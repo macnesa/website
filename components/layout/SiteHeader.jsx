@@ -201,11 +201,55 @@ export default function SiteHeader({ active }) {
           href={cta.href}
           className={
             cta.outlined
-              ? "inline-flex items-center justify-center justify-self-end rounded-full border border-[#171614]/[0.06] px-4 py-2.5 text-sm font-semibold text-[#171614] transition hover:border-[#171614]/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5] sm:py-2 sm:font-medium"
-              : "inline-flex items-center justify-center justify-self-end rounded-full bg-[#171614] px-4 py-2.5 text-sm font-semibold text-[#f4efe5] transition hover:bg-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5] sm:py-2 sm:font-medium"
+              ? "group relative inline-flex min-h-[2.75rem] w-fit items-center justify-self-end gap-2.5 overflow-hidden rounded-[1rem] border border-[#171614]/16 bg-[#f4efe5]/60 py-1.5 pl-3.5 pr-1.5 text-sm font-semibold text-[#5f5a52] shadow-[inset_0_1px_0_rgba(255,255,255,0.34)] backdrop-blur-[2px] transition duration-300 hover:-translate-y-px hover:border-[#171614]/30 hover:bg-[#efe6d7]/82 hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+              : "group relative inline-flex min-h-[2.75rem] w-fit items-center justify-self-end gap-2.5 overflow-hidden rounded-[1rem] border border-[#171614]/90 bg-[#171614] py-1.5 pl-3.5 pr-1.5 text-sm font-semibold text-[#f4efe5] shadow-[0_10px_26px_rgba(23,22,20,0.13),inset_0_1px_0_rgba(244,239,229,0.12)] transition duration-300 hover:-translate-y-px hover:bg-[#211f1b] hover:shadow-[0_14px_34px_rgba(23,22,20,0.17),inset_0_1px_0_rgba(244,239,229,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
           }
         >
-          {cta.label}
+          {cta.outlined ? (
+            <>
+              <span className="relative z-10 tracking-[-0.01em]">
+                {cta.label}
+              </span>
+
+              <span
+                aria-hidden="true"
+                className="relative grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[0.78rem] border border-[#171614]/8 bg-[#171614]/[0.035] transition duration-300 group-hover:border-[#171614]/14 group-hover:bg-[#171614]"
+              >
+                <span className="absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
+                  <span className="absolute inset-0 bg-[radial-gradient(circle_at_64%_68%,rgba(200,178,122,0.28)_0%,rgba(200,178,122,0.1)_34%,rgba(23,22,20,0)_72%)]" />
+                </span>
+
+                <span className="relative h-3.5 w-3.5 rounded-full border border-[#171614]/10 bg-[#171614]/[0.04] transition duration-300 group-hover:border-[#f4efe5]/18 group-hover:bg-[#f4efe5]/[0.08]">
+                  <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8a6f3e]/85 transition duration-300 group-hover:bg-[#f4efe5]" />
+                  <span className="absolute -right-0.5 top-0 h-1 w-1 rounded-full bg-[#171614]/28 transition duration-300 group-hover:bg-[#c8b27a]" />
+                </span>
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="pointer-events-none absolute inset-0 opacity-75 transition duration-300 group-hover:opacity-100">
+                <span className="absolute inset-0 bg-[radial-gradient(circle_at_18%_28%,rgba(244,239,229,0.1)_0%,rgba(244,239,229,0.035)_28%,rgba(244,239,229,0)_56%)]" />
+                <span className="absolute inset-0 bg-[radial-gradient(circle_at_86%_74%,rgba(200,178,122,0.2)_0%,rgba(138,111,62,0.09)_30%,rgba(23,22,20,0)_64%)]" />
+              </span>
+
+              <span className="relative z-10 tracking-[-0.01em]">
+                {cta.label}
+              </span>
+
+              <span
+                aria-hidden="true"
+                className="relative grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[0.78rem] border border-[#f4efe5]/10 bg-[#f4efe5]/[0.06] shadow-[inset_0_1px_0_rgba(244,239,229,0.12)] transition duration-300 group-hover:scale-[1.03] group-hover:bg-[#8a6f3e]/24"
+              >
+                <span className="absolute inset-0 bg-[radial-gradient(circle_at_67%_69%,rgba(200,178,122,0.36)_0%,rgba(200,178,122,0.12)_38%,rgba(244,239,229,0)_72%)]" />
+
+                <span className="relative h-3.5 w-3.5 rounded-full border border-[#f4efe5]/18 bg-[#f4efe5]/[0.08] transition duration-300 group-hover:scale-105">
+                  <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8b27a] shadow-[0_0_14px_rgba(200,178,122,0.34)] transition duration-300 group-hover:bg-[#f4efe5]" />
+                  <span className="absolute -right-0.5 top-0 h-1 w-1 rounded-full bg-[#f4efe5]/70 transition duration-300 group-hover:bg-[#c8b27a]" />
+                  <span className="absolute bottom-0 left-0 h-1 w-1 rounded-full bg-[#c8b27a]/70 transition duration-300 group-hover:bg-[#f4efe5]/80" />
+                </span>
+              </span>
+            </>
+          )}
         </TransitionLink>
       </div>
     </header>

@@ -3,7 +3,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
 import { projectImages, projects } from "@/lib/projects";
-import { siteIdentity } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
 const serenityProject = projects.find((project) => project.slug === "serenity");
 
@@ -175,11 +175,11 @@ const caseStudy = {
   },
 };
 
-export const metadata = {
-  title: `${caseStudy.title} Case Study — ${siteIdentity.name}`,
+export const metadata = createPageMetadata({
+  title: caseStudy.title,
   description:
-    "A premium phinisi website case study focused on brand-to-web translation, maritime atmosphere, onboard experience, destination clarity, and inquiry flow.",
-};
+    "Premium yacht website case focused on atmosphere, destination clarity, responsive layout, and contact flow.",
+});
 
 function Container({ children, className = "" }) {
   return (
@@ -508,7 +508,10 @@ function HeroSection() {
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B6A4F]">
               {caseStudy.hero.eyebrow}
             </p>
-            <h1 className="mt-6 max-w-[1120px] text-[clamp(3.55rem,17vw,5rem)] font-semibold uppercase leading-[0.8] tracking-[-0.085em] sm:text-[clamp(4.3rem,10vw,10rem)] sm:leading-[0.78] sm:tracking-[-0.09em]">
+            <h1
+              aria-label={caseStudy.hero.titleLines.join(" ")}
+              className="mt-6 max-w-[1120px] text-[clamp(3.55rem,17vw,5rem)] font-semibold uppercase leading-[0.8] tracking-[-0.085em] sm:text-[clamp(4.3rem,10vw,10rem)] sm:leading-[0.78] sm:tracking-[-0.09em]"
+            >
               {caseStudy.hero.titleLines.map((line) => (
                 <span key={line} className="block">
                   {line}

@@ -2,6 +2,12 @@ import GridRails from "@/components/layout/GridRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
+import { createPageMetadata } from "@/lib/site";
+
+export const metadata = createPageMetadata({
+  title: "Page not found",
+  description: "The requested page could not be found on Macnesa.",
+});
 
 export default function NotFound() {
   return (

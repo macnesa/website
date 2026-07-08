@@ -4,13 +4,12 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
 import ProjectPlate from "@/components/work/ProjectPlate";
 import { projects } from "@/lib/projects";
-import { siteIdentity } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
-export const metadata = {
-  title: `Work — ${siteIdentity.name}`,
-  description:
-    "A focused archive of business websites, ecommerce flows, hospitality marketing, agency systems, and production-ready frontend work.",
-};
+export const metadata = createPageMetadata({
+  title: "Work",
+  description: "Selected website and web operations work by Macnesa.",
+});
 
 export default function WorkPage() {
   return (

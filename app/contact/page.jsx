@@ -2,12 +2,13 @@ import GridRails from "@/components/layout/GridRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
-import { siteIdentity, siteLinks } from "@/lib/site";
+import { createPageMetadata, siteIdentity, siteLinks } from "@/lib/site";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Contact",
-  description: `Contact ${siteIdentity.name} about business websites, frontend implementation, inquiry flows, ecommerce support, and production web work.`,
-};
+  description:
+    "Contact Macnesa for business websites, frontend implementation, inquiry flow, SEO, deployment, and production support.",
+});
 
 const briefChecklist = [
   "Business or project context",

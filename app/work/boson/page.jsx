@@ -3,7 +3,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
 import { projectImages, projects } from "@/lib/projects";
-import { siteIdentity } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
 const bosonProject = projects.find((project) => project.slug === "boson");
 
@@ -163,11 +163,11 @@ const caseStudy = {
   },
 };
 
-export const metadata = {
-  title: `${caseStudy.title} Case Study — ${siteIdentity.name}`,
+export const metadata = createPageMetadata({
+  title: caseStudy.title,
   description:
-    "An agency website case study focused on visual structure, selected work, service framing, motion, and production-ready frontend.",
-};
+    "Agency website case focused on visual structure, selected work, service framing, motion, and frontend production.",
+});
 
 function Container({ children, className = "" }) {
   return (
@@ -393,7 +393,10 @@ function HeroSection() {
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9b4d3d]">
               {caseStudy.hero.eyebrow}
             </p>
-            <h1 className="mt-6 max-w-[1080px] text-[clamp(3.55rem,17vw,5rem)] font-semibold uppercase leading-[0.8] tracking-[-0.085em] sm:text-[clamp(4.3rem,10vw,10rem)] sm:leading-[0.78] sm:tracking-[-0.09em]">
+            <h1
+              aria-label={caseStudy.hero.titleLines.join(" ")}
+              className="mt-6 max-w-[1080px] text-[clamp(3.55rem,17vw,5rem)] font-semibold uppercase leading-[0.8] tracking-[-0.085em] sm:text-[clamp(4.3rem,10vw,10rem)] sm:leading-[0.78] sm:tracking-[-0.09em]"
+            >
               {caseStudy.hero.titleLines.map((line) => (
                 <span key={line} className="block">
                   {line}

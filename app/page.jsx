@@ -1,11 +1,13 @@
 import HomeMotion from "@/components/HomeMotion";
 import HeroSignalField from "@/components/home/HeroSignalField";
+import ProjectRevealFrame from "@/components/home/ProjectRevealFrame";
 import GridRails from "@/components/layout/GridRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
-import { projectImages } from "@/lib/projects";
+import { projects as projectRecords } from "@/lib/projects";
 import { siteIdentity } from "@/lib/site";
+import { ArrowRightIcon } from "@heroicons/react/24/solid";
 
 export default function Home() {
   return (
@@ -74,16 +76,39 @@ function Hero() {
             >
               <a
                 href="#work"
-                className="inline-flex items-center justify-center rounded-full bg-[#171614] px-6 py-3 text-sm font-medium text-[#f4efe5] transition hover:bg-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+                className="group relative inline-flex min-h-[3.38rem] w-fit items-center justify-between gap-5 overflow-hidden rounded-[1.2rem] border border-[#171614]/90 bg-[#171614] px-5 py-3 text-sm font-semibold text-[#f4efe5] shadow-[0_14px_34px_rgba(23,22,20,0.14),inset_0_1px_0_rgba(244,239,229,0.12)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#211f1b] hover:shadow-[0_18px_44px_rgba(23,22,20,0.18),inset_0_1px_0_rgba(244,239,229,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
               >
-                {hero.primaryCta}
+                <span className="pointer-events-none absolute inset-0 opacity-75 transition duration-300 group-hover:opacity-100">
+                  <span className="absolute inset-0 bg-[radial-gradient(circle_at_18%_28%,rgba(244,239,229,0.1)_0%,rgba(244,239,229,0.035)_28%,rgba(244,239,229,0)_56%)]" />
+                  <span className="absolute inset-0 bg-[radial-gradient(circle_at_88%_74%,rgba(200,178,122,0.18)_0%,rgba(138,111,62,0.08)_30%,rgba(23,22,20,0)_64%)]" />
+                </span>
+
+                <span className="relative z-10 tracking-[-0.01em]">
+                  {hero.primaryCta}
+                </span>
+
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="relative z-10 h-4 w-4 shrink-0 text-[#c8b27a] transition duration-300 group-hover:translate-x-1 group-hover:text-[#f4efe5]"
+                />
               </a>
 
               <a
                 href="#contact"
-                className="text-sm font-medium text-[#5f5a52] underline decoration-[#171614]/20 underline-offset-4 transition hover:text-[#171614] hover:decoration-[#171614]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+                className="group relative inline-flex min-h-[3.28rem] w-fit items-center justify-between gap-5 overflow-hidden rounded-[1.16rem] border border-[#171614]/18 bg-[#f4efe5]/58 px-5 py-3 text-sm font-semibold text-[#5f5a52] shadow-[inset_0_1px_0_rgba(255,255,255,0.34)] backdrop-blur-[2px] transition duration-300 hover:-translate-y-0.5 hover:border-[#171614]/32 hover:bg-[#efe6d7]/82 hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
               >
-                {hero.secondaryCta}
+                <span className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
+                  <span className="absolute inset-0 bg-[radial-gradient(circle_at_88%_76%,rgba(138,111,62,0.12)_0%,rgba(138,111,62,0.045)_34%,rgba(244,239,229,0)_66%)]" />
+                </span>
+
+                <span className="relative z-10 tracking-[-0.01em]">
+                  {hero.secondaryCta}
+                </span>
+
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="relative z-10 h-4 w-4 shrink-0 text-[#8a6f3e] transition duration-300 group-hover:translate-x-1 group-hover:text-[#171614]"
+                />
               </a>
             </div>
           </div>
@@ -91,6 +116,7 @@ function Hero() {
 
         <div className="pt-9 sm:mt-auto sm:pt-[clamp(3.75rem,8.5vw,8rem)]">
           <h1
+            aria-label={`${hero.headlineTop} ${hero.headlineBottom}`}
             data-hero-title=""
             className="max-w-none text-[clamp(5rem,22vw,8.5rem)] font-semibold uppercase leading-[0.84] tracking-[-0.095em] text-[#171614] sm:text-[clamp(5.8rem,17.6vw,18rem)] sm:leading-[0.78] sm:tracking-[-0.11em] lg:leading-[0.77]"
           >
@@ -123,20 +149,43 @@ function Hero() {
           <div
             data-reveal=""
             data-hero-cta=""
-            className="mt-6 flex flex-col gap-3"
+            className="mt-6 flex flex-col items-start gap-3"
           >
             <a
               href="#work"
-              className="inline-flex w-fit min-w-[13.75rem] items-center justify-center rounded-full bg-[#171614] px-7 py-3.5 text-[15px] font-semibold text-[#f4efe5] transition hover:bg-[#5b4a2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+              className="group relative inline-flex min-h-[3.55rem] w-fit min-w-[15rem] items-center justify-between gap-5 overflow-hidden rounded-[1.2rem] border border-[#171614]/90 bg-[#171614] px-5 py-3 text-[15px] font-semibold text-[#f4efe5] shadow-[0_14px_34px_rgba(23,22,20,0.14),inset_0_1px_0_rgba(244,239,229,0.12)] transition duration-300 hover:bg-[#211f1b] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
             >
-              {hero.primaryCta}
+              <span className="pointer-events-none absolute inset-0 opacity-80">
+                <span className="absolute inset-0 bg-[radial-gradient(circle_at_18%_28%,rgba(244,239,229,0.1)_0%,rgba(244,239,229,0.035)_28%,rgba(244,239,229,0)_56%)]" />
+                <span className="absolute inset-0 bg-[radial-gradient(circle_at_88%_74%,rgba(200,178,122,0.18)_0%,rgba(138,111,62,0.08)_30%,rgba(23,22,20,0)_64%)]" />
+              </span>
+
+              <span className="relative z-10 flex-1 tracking-[-0.01em]">
+                {hero.primaryCta}
+              </span>
+
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="relative z-10 h-4.5 w-4.5 shrink-0 text-[#c8b27a]"
+              />
             </a>
 
             <a
               href="#contact"
-              className="text-sm font-medium text-[#5f5a52] underline decoration-[#171614]/20 underline-offset-4 transition hover:text-[#171614] hover:decoration-[#171614]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
+              className="group relative inline-flex min-h-[3.35rem] w-fit min-w-[12rem] items-center justify-between gap-5 overflow-hidden rounded-[1.16rem] border border-[#171614]/18 bg-[#f4efe5]/58 px-5 py-3 text-[15px] font-semibold text-[#5f5a52] shadow-[inset_0_1px_0_rgba(255,255,255,0.34)] backdrop-blur-[2px] transition duration-300 hover:border-[#171614]/32 hover:bg-[#efe6d7]/82 hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
             >
-              {hero.secondaryCta}
+              <span className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
+                <span className="absolute inset-0 bg-[radial-gradient(circle_at_88%_76%,rgba(138,111,62,0.12)_0%,rgba(138,111,62,0.045)_34%,rgba(244,239,229,0)_66%)]" />
+              </span>
+
+              <span className="relative z-10 flex-1 tracking-[-0.01em]">
+                {hero.secondaryCta}
+              </span>
+
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="relative z-10 h-4.5 w-4.5 shrink-0 text-[#8a6f3e] transition duration-300 group-hover:translate-x-1 group-hover:text-[#171614]"
+              />
             </a>
           </div>
         </div>
@@ -177,48 +226,54 @@ function SelectedWork() {
       "Business websites across B2B manufacturing, luxury hospitality, agency identity, and ecommerce.",
   };
 
+  const projectBySlug = Object.fromEntries(
+    projectRecords.map((project) => [project.slug, project])
+  );
+
   const projects = [
     {
+      slug: "alraimi",
       number: "01",
       title: "Alraimi Group",
       proof:
         "B2B manufacturing website built around structured inquiry, email delivery, and SEO readiness.",
-      imageUrl: projectImages.alraimi,
       href: "/work/alraimi",
-      plateClass: "bg-[#d2bea0] text-[#171614]",
       actionLabel: "Open case →",
     },
     {
+      slug: "serenity",
       number: "02",
       title: "Serenity Phinisi",
       proof:
         "Premium yacht website shaped around atmosphere, responsive layout, and contact flow.",
-      imageUrl: projectImages.serenity,
       href: "/work/serenity",
-      plateClass: "bg-[#9aaead] text-[#14211f]",
       actionLabel: "View project →",
     },
     {
+      slug: "boson",
       number: "03",
       title: "Boson Collective",
       proof:
         "Agency website with visual structure, frontend execution, and production support.",
-      imageUrl: projectImages.boson,
       href: "/work/boson",
-      plateClass: "bg-[#15161b] text-[#eee7da]",
       actionLabel: "View project →",
     },
     {
+      slug: "zodiar",
       number: "04",
       title: "Zodiar Fragrance",
       proof:
         "Shopify email operations for discovery, post-purchase, and repeat customer flow.",
-      imageUrl: projectImages.zodiar,
       href: "/work/zodiar",
-      plateClass: "bg-[#c66b39] text-[#fff3df]",
       actionLabel: "View project →",
     },
   ];
+
+  const selectedProjects = projects.map((project) => ({
+    ...project,
+    imageUrl: projectBySlug[project.slug]?.imageUrl,
+    revealImageUrl: projectBySlug[project.slug]?.revealImageUrl,
+  }));
 
   return (
     <section
@@ -265,7 +320,7 @@ function SelectedWork() {
           data-slab=""
           className="group/selected mt-8 border-y border-[#171614]/[0.055] sm:mt-[clamp(3.5rem,7vw,6rem)] lg:[&:has(article:focus-within)>article]:opacity-70 lg:[&:has(article:hover)>article]:opacity-70 lg:[&>article:focus-within]:!opacity-100 lg:[&>article:hover]:!opacity-100"
         >
-          {projects.map((project) => (
+          {selectedProjects.map((project) => (
             <article
               key={project.title}
               data-row=""
@@ -341,31 +396,7 @@ function ProjectAction({ project }) {
 }
 
 function ProjectFrame({ project }) {
-  const frame = (
-    <div
-      className={`relative aspect-[4/3] w-full overflow-hidden ${project.plateClass} lg:min-w-[18rem] xl:min-w-[21rem]`}
-    >
-      <img
-        src={project.imageUrl}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover transition duration-700 ease-out motion-reduce:transition-none lg:group-hover/work:scale-[1.015] lg:group-hover/work:brightness-105 lg:group-focus-within/work:scale-[1.015] lg:group-focus-within/work:brightness-105"
-      />
-    </div>
-  );
-
-  if (!project.href) return frame;
-
-  return (
-    <TransitionLink
-      href={project.href}
-      aria-label={`Open ${project.title}`}
-      className="block outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
-    >
-      {frame}
-    </TransitionLink>
-  );
+  return <ProjectRevealFrame project={project} />;
 }
 
 
