@@ -11,6 +11,9 @@ const plateConfig = {
   zodiar: {
     surface: "bg-[#c66b39] text-[#fff3df]",
   },
+  issa: {
+    surface: "bg-[#17394a] text-[#eef6ef]",
+  },
 };
 
 export default function ProjectPlate({ project }) {

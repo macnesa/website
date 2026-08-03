@@ -267,6 +267,15 @@ function SelectedWork() {
       href: "/work/zodiar",
       actionLabel: "View project →",
     },
+    {
+      slug: "issa",
+      number: "05",
+      title: "ISSA",
+      proof:
+        "Teacher operations and parent communication connected through one shared learning record.",
+      href: "/work/issa",
+      actionLabel: "View project →",
+    },
   ];
 
   const selectedProjects = projects.map((project) => ({

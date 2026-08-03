@@ -751,10 +751,10 @@ function ResultSection() {
               </TransitionLink>
 
               <TransitionLink
-                href="/work/alraimi"
+                href="/work/issa"
                 className="inline-flex w-fit border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold transition hover:border-[#171614]/[0.12] hover:text-[#8B6A4F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b66b43]"
               >
-                Next case: Alraimi →
+                Next case: ISSA →
               </TransitionLink>
             </div>
           </div>
