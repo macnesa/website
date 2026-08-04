@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import PageTransitionProvider from "@/components/layout/PageTransition";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { siteMeta } from "@/lib/site";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }) {
         <SmoothScroll>
           <PageTransitionProvider>{children}</PageTransitionProvider>
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
