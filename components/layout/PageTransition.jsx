@@ -5,10 +5,12 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useLenis } from "lenis/react";
 import { gsap } from "@/lib/gsap";
 
 const TransitionContext = createContext(null);
@@ -37,6 +39,7 @@ export function usePageTransition() {
 export default function PageTransitionProvider({ children }) {
   const router = useRouter();
   const pathname = usePathname();
+  const lenis = useLenis();
   const reducedMotion = useReducedMotion();
   const overlayRef = useRef(null);
   const shadeRef = useRef(null);
@@ -61,10 +64,28 @@ export default function PageTransitionProvider({ children }) {
     gsap.set(cutLine, { autoAlpha: 0, y: 0 });
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const overlay = overlayRef.current;
     const shade = shadeRef.current;
     const cutLine = cutLineRef.current;
+
+    // Reset both native scroll and Lenis's target before revealing a new route.
+    // Otherwise its previous position can carry into the destination page.
+    if (pendingHrefRef.current) {
+      const destination = new URL(pendingHrefRef.current, window.location.href);
+      const target = destination.hash
+        ? document.getElementById(decodeURIComponent(destination.hash.slice(1)))
+        : null;
+
+      if (lenis) {
+        lenis.scrollTo(target ?? 0, { immediate: true, force: true });
+      } else {
+        window.scrollTo({
+          top: target ? target.getBoundingClientRect().top + window.scrollY : 0,
+          behavior: "instant",
+        });
+      }
+    }
 
     if (
       !overlay ||
@@ -132,11 +153,12 @@ export default function PageTransitionProvider({ children }) {
         },
         0,
       );
-  }, [pathname, reducedMotion]);
+  }, [pathname, reducedMotion, lenis]);
 
   const navigate = useCallback(
     (href) => {
       if (reducedMotion) {
+        pendingHrefRef.current = href;
         router.push(href);
         return;
       }

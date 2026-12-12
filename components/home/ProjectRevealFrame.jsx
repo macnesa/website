@@ -11,7 +11,7 @@ function lerp(current, target, amount) {
   return current + (target - current) * amount;
 }
 
-export default function ProjectRevealFrame({ project }) {
+export default function ProjectRevealFrame({ project, frameClassName = "aspect-[4/3]", imageClassName = "" }) {
   const frameRef = useRef(null);
   const rafRef = useRef(null);
   const hoveringRef = useRef(false);
@@ -218,7 +218,7 @@ export default function ProjectRevealFrame({ project }) {
         onPointerEnter={handlePointerEnter}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#171614] lg:min-w-[18rem] xl:min-w-[21rem]"
+        className={`relative w-full overflow-hidden bg-[#171614] ${frameClassName}`}
         style={{
           "--lens-x": "50%",
           "--lens-y": "50%",
@@ -231,7 +231,7 @@ export default function ProjectRevealFrame({ project }) {
           alt=""
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full object-cover ${imageClassName}`}
         />
 
         {hasReveal ? (
@@ -240,7 +240,7 @@ export default function ProjectRevealFrame({ project }) {
             alt=""
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+            className={`absolute inset-0 h-full w-full object-cover motion-reduce:hidden ${imageClassName}`}
             style={{
               opacity: "var(--lens-opacity)",
               clipPath:

@@ -4,29 +4,30 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import TransitionLink from "@/components/layout/TransitionLink";
 import { projects } from "@/lib/projects";
 import { createPageMetadata } from "@/lib/site";
+import styles from "@/app/elevation.module.css";
 
 const issaProject = projects.find((project) => project.slug === "issa");
 
 const issaMedia = {
   primary: {
     type: "image",
-    src: "/images/issa/issa-primary.webp",
+    src: "/images/issa/issa-teacher-today.jpg",
     alt:
-      "ISSA Teacher CMS and Parent App shown together as two views of one learning record.",
+      "ISSA Teacher CMS daily workspace detail.",
   },
   teacher: {
     type: "image",
-    src: "/images/issa/issa-cms.webp",
-    alt: "ISSA Teacher CMS dashboard with student records and class operations.",
+    src: "/images/issa/issa-teacher-today.jpg",
+    alt: "ISSA Teacher CMS public demo daily workspace detail.",
   },
   parent: {
     type: "image",
-    src: "/images/issa/issa-parent.webp",
-    alt: "ISSA Parent App student summary for the public demo learning record.",
+    src: "/images/issa/issa-parent-entry.jpg",
+    alt: "ISSA Parent App public access screen.",
   },
   demoEntry: {
     type: "image",
-    src: "/images/issa/issa-record.webp",
+    src: "/images/issa/issa-parent-entry.jpg",
     alt: "ISSA public demo entry point with Parent access and Teacher CMS link.",
   },
 };
@@ -34,7 +35,7 @@ const issaMedia = {
 const caseStudy = {
   title: "ISSA",
   hero: {
-    eyebrow: "05 / Full-stack product",
+    eyebrow: "Full-stack product",
     titleLines: ["ISSA"],
     label: "Student learning record system",
     summary:
@@ -191,466 +192,132 @@ export const metadata = createPageMetadata({
     "ISSA is a full-stack student learning-record system connecting teacher documentation, attendance, academic progress, feedback, evidence, and parent-facing narratives.",
 });
 
-function Container({ children, className = "" }) {
+function ProductScreens() {
   return (
-    <div
-      className={`mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8 ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-function SectionKicker({ number, label, light = false }) {
-  return (
-    <div className="flex items-baseline gap-4 lg:block">
-      <p
-        className={`text-sm font-semibold tabular-nums ${
-          light ? "text-[#e0c35e]" : "text-[#1d6470]"
-        }`}
-      >
-        {number}
-      </p>
-      <p
-        className={`mt-0 text-[11px] font-bold uppercase leading-none tracking-[0.2em] lg:mt-5 ${
-          light ? "text-[#eef6ef]/60" : "text-[#6d6558]"
-        }`}
-      >
-        {label}
-      </p>
-    </div>
-  );
-}
-
-function MetaList({ items }) {
-  return (
-    <dl className="grid gap-4 border-t border-[#171614]/[0.08] pt-5 sm:grid-cols-2 lg:grid-cols-1">
-      {items.map((item) => (
-        <div
-          key={item.label}
-          className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-[#171614]/[0.06] pb-4 last:border-b-0"
-        >
-          <dt className="text-[11px] font-bold uppercase leading-5 tracking-[0.16em] text-[#1d6470]">
-            {item.label}
-          </dt>
-          <dd className="text-sm font-semibold leading-5 tracking-[-0.01em] text-[#171614]">
-            {item.value}
-          </dd>
+    <section aria-label="ISSA product views" className={styles.container}>
+      <div className={styles.caseScreens}>
+        <div className={styles.caseScreensGrid}>
+          <figure className={styles.screenFigure}>
+            <a href="/images/issa/issa-teacher-today.jpg" target="_blank" rel="noreferrer" aria-label="View Teacher workspace image at full size">
+              <picture><source media="(max-width: 767px)" srcSet="/images/issa/issa-teacher-today-mobile.jpg" /><img src="/images/issa/issa-teacher-today.jpg" alt="Teacher CMS daily workspace, showing attendance and schedule tasks without student identities." width="1200" height="425" fetchPriority="high" /></picture>
+            </a>
+            <figcaption><strong>Teacher CMS</strong>Daily workspace detail from the read-only public demo.</figcaption>
+          </figure>
+          <figure className={styles.screenFigure}>
+            <picture>
+              <source media="(max-width: 767px)" srcSet="/images/issa/issa-parent-entry-mobile.jpg" />
+              <img src="/images/issa/issa-parent-entry.jpg" alt="Parent application public sign-in screen, with its separate parent access path." width="1200" height="800" />
+            </picture>
+            <figcaption><strong>Parent App</strong>Public access screen. A separate entry to the shared learning record.</figcaption>
+          </figure>
         </div>
-      ))}
-    </dl>
-  );
-}
-
-function IssaMedia({
-  media,
-  className = "",
-  imageClassName = "",
-  imageFit = "object-cover",
-}) {
-  if (!media) return null;
-
-  return (
-    <figure
-      className={`relative overflow-hidden border border-[#171614]/[0.055] bg-[#e7f0eb] ${className}`}
-    >
-      <img
-        src={media.src}
-        alt={media.alt}
-        loading="lazy"
-        decoding="async"
-        className={`h-full w-full ${imageFit} ${imageClassName}`}
-      />
-    </figure>
-  );
-}
-
-function ProofText({ item }) {
-  return (
-    <div>
-      <p className="text-sm font-semibold tabular-nums text-[#1d6470]">
-        {item.number}
-      </p>
-      <p className="mt-5 text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#6d6558]">
-        {item.label}
-      </p>
-      <h3 className="mt-4 max-w-[700px] text-pretty text-[clamp(1.9rem,8vw,2.5rem)] font-semibold leading-[0.96] tracking-[-0.052em] sm:mt-5 sm:text-[clamp(1.85rem,3vw,3.35rem)] sm:leading-[0.94] sm:tracking-[-0.058em]">
-        {item.title}
-      </h3>
-      <p className="mt-4 max-w-[540px] text-[1.04rem] leading-7 text-[#4f4a43] sm:mt-5 sm:text-base sm:text-[#625d55]">
-        {item.description}
-      </p>
-    </div>
+      </div>
+    </section>
   );
 }
 
 function HeroSection() {
   return (
-    <section className="relative pb-8 pt-16 sm:pb-[clamp(2.5rem,5vw,4.5rem)] sm:pt-[clamp(72px,9vw,124px)]">
+    <section className={styles.caseHero}>
       <GridRails />
-
-      <Container className="relative">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_430px] lg:items-end">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1d6470]">
-              {caseStudy.hero.eyebrow}
-            </p>
-            <h1
-              aria-label={caseStudy.hero.titleLines.join(" ")}
-              className="mt-6 max-w-[960px] text-[clamp(5rem,22vw,7rem)] font-semibold uppercase leading-[0.78] tracking-[-0.095em] sm:text-[clamp(7rem,16vw,15rem)] sm:leading-[0.74] sm:tracking-[-0.105em]"
-            >
-              {caseStudy.hero.titleLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </h1>
-            <p className="mt-5 text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-[#6d6558]">
-              {caseStudy.hero.label}
-            </p>
-          </div>
-
-          <div className="pt-5">
-            <p className="text-pretty text-[1.12rem] leading-[1.58] tracking-[-0.025em] text-[#4f4a43] sm:text-[clamp(1.08rem,1.5vw,1.3rem)] sm:leading-[1.55]">
-              {caseStudy.hero.summary}
-            </p>
-
-            <div className="mt-7">
-              <MetaList items={caseStudy.hero.meta} />
-            </div>
-
-            {caseStudy.hero.liveUrl ? (
-              <a
-                href={caseStudy.hero.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold tracking-[-0.01em] text-[#171614] transition hover:border-[#171614]/[0.12] hover:text-[#1d6470] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6470]"
-              >
-                Open live system ↗
-              </a>
-            ) : null}
+      <div className={styles.container}>
+        <div className={styles.caseHeroGrid}>
+          <div><p className={styles.eyebrow}>{caseStudy.hero.eyebrow}</p><h1 className={styles.caseTitle}>ISSA</h1><p className={styles.eyebrow}>{caseStudy.hero.label}</p></div>
+          <div className={styles.caseSummary}>
+            <p className={styles.featureDescription}>One learning record.<br />Two perspectives.</p><p className={styles.body}>{caseStudy.hero.summary}</p>
+            <dl className={styles.projectFacts}>{caseStudy.hero.meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+            <a href={caseStudy.hero.liveUrl} target="_blank" rel="noreferrer" className={styles.textLink}>Open live system ↗</a>
           </div>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-function PrimaryProofSection() {
-  return (
-    <section className="pb-12 sm:pb-[clamp(56px,7vw,104px)]">
-      <Container>
-        <IssaMedia
-          media={caseStudy.primaryProof.media}
-          className="aspect-[16/9] min-h-[260px] shadow-[0_24px_90px_rgba(23,22,20,0.09)] sm:min-h-[420px]"
-          imageFit="object-cover"
-          imageClassName="object-center"
-        />
-
-        <p className="mt-4 max-w-[560px] text-sm leading-6 text-[#6d6558] sm:ml-auto sm:text-right">
-          {caseStudy.primaryProof.caption}
-        </p>
-      </Container>
-    </section>
-  );
-}
-
-function StatementSection() {
-  return (
-    <section className="py-12 sm:py-[clamp(56px,7vw,104px)]">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
-          <SectionKicker
-            number={caseStudy.statement.number}
-            label={caseStudy.statement.label}
-          />
-
-          <div>
-            <h2 className="max-w-[980px] text-pretty text-[clamp(2.7rem,10vw,4rem)] font-semibold leading-[0.86] tracking-[-0.075em] sm:text-[clamp(3.2rem,6vw,6.8rem)] sm:leading-[0.82] sm:tracking-[-0.085em]">
-              {caseStudy.statement.title}
-            </h2>
-            <p className="mt-7 max-w-[820px] text-[1.1rem] leading-7 tracking-[-0.02em] text-[#4f4a43] sm:text-[clamp(1.05rem,1.4vw,1.22rem)] sm:leading-8">
-              {caseStudy.statement.description}
-            </p>
-          </div>
-        </div>
-      </Container>
+      </div>
     </section>
   );
 }
 
 function ProblemSection() {
   return (
-    <section className="border-y border-[#171614]/[0.05] py-12 sm:py-[clamp(56px,7vw,104px)]">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
-          <SectionKicker
-            number={caseStudy.problem.number}
-            label={caseStudy.problem.label}
-          />
-
-          <div>
-            <p className="max-w-[900px] text-pretty text-[1.65rem] font-medium leading-[1.2] tracking-[-0.045em] sm:text-[clamp(1.65rem,3vw,3rem)] sm:leading-[1.08] sm:tracking-[-0.055em]">
-              {caseStudy.problem.title}
-            </p>
-            <p className="mt-5 max-w-[760px] text-[1.04rem] leading-7 text-[#4f4a43] sm:mt-6 sm:text-base sm:text-[#625d55]">
-              {caseStudy.problem.description}
-            </p>
-          </div>
-        </div>
-      </Container>
+    <section className={styles.caseSection}>
+      <div className={`${styles.container} ${styles.caseEditorial}`}>
+        <p className={styles.eyebrow}>The problem</p>
+        <div><h2 className={styles.caseHeading}>One learning record.<br />Two perspectives.</h2><p className={styles.body}>{caseStudy.problem.description}</p><p className={styles.body}>{caseStudy.statement.description}</p></div>
+      </div>
     </section>
   );
 }
 
-function SurfaceProofSection({ item, reverse = false }) {
+function WorkflowsSection() {
   return (
-    <section className="py-12 sm:py-[clamp(56px,7vw,104px)]">
-      <Container>
-        <article
-          className={`grid gap-8 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-center lg:gap-14 ${
-            reverse
-              ? "lg:grid-cols-[minmax(0,0.56fr)_minmax(0,0.44fr)]"
-              : ""
-          }`}
-        >
-          <div className={reverse ? "lg:order-2 lg:pl-8" : ""}>
-            <ProofText item={item} />
-
-            <ul className="mt-7 grid gap-3 border-y border-[#171614]/[0.08] py-5 text-sm font-medium leading-6 text-[#4f4a43]">
-              {item.proofs.map((proof) => (
-                <li key={proof}>{proof}</li>
-              ))}
-            </ul>
-          </div>
-
-          <IssaMedia
-            media={item.media}
-            className={`aspect-[4/3] ${reverse ? "lg:order-1" : ""}`}
-            imageFit="object-cover"
-            imageClassName="object-left-top"
-          />
-        </article>
-      </Container>
+    <section aria-label="Teacher and parent workflows" className="border-t border-[#171614]/10">
+      <div className={`${styles.container} ${styles.caseSection}`}>
+        <div className={styles.workflow}>
+          <div className={styles.workflowCopy}><p className={styles.eyebrow}>Teacher operations</p><h2 className={styles.caseHeading}>Start with the<br />day’s work.</h2><p className={`${styles.body} mt-6`}>From the daily workspace, a teacher can move into attendance, review the schedule, or begin a class record. The CMS keeps operational tasks together rather than scattering them across separate tools.</p></div>
+          <div><p className={styles.body}>{caseStudy.teacher.description}</p><ul className={styles.taskList}>{caseStudy.teacher.proofs.map((proof) => <li key={proof}>{proof}</li>)}</ul></div>
+        </div>
+        <figure className={`${styles.screenFigure} ${styles.workflowImage} hidden md:block`}>
+          <a href="/images/issa/issa-teacher-today.jpg" target="_blank" rel="noreferrer" aria-label="View Teacher workspace detail at full size"><img src="/images/issa/issa-teacher-today.jpg" alt="Real ISSA Teacher workspace: attendance action beside the daily schedule." width="1200" height="425" loading="lazy" /></a>
+          <figcaption>Daily workspace detail · captured from the public read-only demo. <a href="/images/issa/issa-teacher-today.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-4">View full size ↗</a></figcaption>
+        </figure>
+      </div>
+      <div className={`${styles.container} ${styles.caseSection} border-t border-[#171614]/10`}>
+        <div className={styles.workflow}>
+          <div className={styles.workflowCopy}><p className={styles.eyebrow}>Parent communication</p><h2 className={styles.caseHeading}>A record that<br />reads like a story.</h2><p className={`${styles.body} mt-6`}>{caseStudy.parent.description}</p></div>
+          <div><p className={styles.body}>The Parent App has its own access surface and a different reading rhythm. The same attendance, feedback, and academic progress are presented for understanding a child’s development.</p><ul className={styles.taskList}>{caseStudy.parent.proofs.map((proof) => <li key={proof}>{proof}</li>)}</ul><p className="mt-6 text-sm leading-7 text-[#625d55]">The Parent App uses a warm, narrative interface; the Teacher CMS prioritizes scanning, searching, and maintaining academic records.</p></div>
+        </div>
+      </div>
     </section>
   );
 }
 
 function ArchitectureSection() {
   return (
-    <section className="bg-[#153746] py-12 text-[#eef6ef] sm:py-[clamp(56px,8vw,104px)]">
-      <Container>
-        <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
-          <SectionKicker
-            number={caseStudy.architecture.number}
-            label={caseStudy.architecture.label}
-            light
-          />
-
-          <div>
-            <p className="max-w-[900px] text-pretty text-[clamp(1.8rem,3.5vw,3.8rem)] font-medium leading-[1.02] tracking-[-0.06em] text-[#eef6ef]">
-              {caseStudy.architecture.title}
-            </p>
-            <p className="mt-5 max-w-[720px] text-[1.04rem] leading-7 text-[#d8e3dc] sm:text-base">
-              {caseStudy.architecture.description}
-            </p>
-
-            <ol className="relative mt-9 border-y border-[#eef6ef]/[0.1] py-2 sm:py-6 lg:grid lg:grid-cols-3">
-              {caseStudy.architecture.stages.map((stage, index) => (
-                <li
-                  key={stage.title}
-                  className="relative border-b border-[#eef6ef]/[0.08] py-5 last:border-b-0 lg:min-h-56 lg:border-b-0 lg:border-r lg:px-6 lg:py-0 lg:last:border-r-0"
-                >
-                  <p className="text-sm font-semibold tabular-nums text-[#e0c35e]">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mt-5 text-[clamp(1.45rem,6vw,2.1rem)] font-semibold leading-[0.96] tracking-[-0.055em]">
-                    {stage.title}
-                  </h3>
-                  <p className="mt-4 max-w-[23rem] text-[15px] leading-7 text-[#cbd8d1]">
-                    {stage.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
+    <section className={styles.architecture}>
+      <div className={`${styles.container} ${styles.caseEditorial}`}>
+        <p className={styles.eyebrow}>Shared record architecture</p>
+        <div><h2 className={styles.caseHeading}>{caseStudy.architecture.title}</h2><p className={styles.body}>{caseStudy.architecture.description}</p>
+          <div className={styles.flow}>{caseStudy.architecture.stages.map((stage) => <article key={stage.title}><h3>{stage.title}</h3><p>{stage.text}</p></article>)}</div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
 
-function DesignSystemSection() {
+function DeliverySection() {
   return (
-    <section className="py-12 sm:py-[clamp(56px,7vw,104px)]">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
-          <SectionKicker
-            number={caseStudy.designSystem.number}
-            label={caseStudy.designSystem.label}
-          />
-
-          <div>
-            <p className="max-w-[920px] text-pretty text-[1.65rem] font-medium leading-[1.2] tracking-[-0.045em] sm:text-[clamp(1.65rem,3vw,3rem)] sm:leading-[1.08] sm:tracking-[-0.055em]">
-              {caseStudy.designSystem.title}
-            </p>
-            <p className="mt-5 max-w-[780px] text-[1.04rem] leading-7 text-[#4f4a43] sm:text-base sm:text-[#625d55]">
-              {caseStudy.designSystem.description}
-            </p>
-
-            <div className="mt-9 grid gap-6 sm:grid-cols-2">
-              {caseStudy.designSystem.comparisons.map((item) => (
-                <article
-                  key={item.label}
-                  className="border-t border-[#171614]/[0.08] pt-5"
-                >
-                  <h3 className="text-[clamp(1.35rem,5vw,1.9rem)] font-semibold leading-none tracking-[-0.045em] text-[#171614]">
-                    {item.label}
-                  </h3>
-                  <p className="mt-4 max-w-[470px] text-[15px] leading-7 text-[#625d55]">
-                    {item.detail}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
+    <section className={styles.caseSection}>
+      <div className={`${styles.container} ${styles.caseEditorial}`}>
+        <p className={styles.eyebrow}>Production & delivery</p>
+        <div><h2 className={styles.caseHeading}>The system<br />behind the surfaces.</h2><p className={styles.body}>{caseStudy.production.description}</p>
+          <div className={styles.delivery}>{caseStudy.production.rows.map((row) => <article key={row.label}><h3>{row.label}</h3><p className={styles.body}>{row.detail}</p></article>)}</div>
+          <p className="mt-8 max-w-[720px] text-sm leading-7 text-[#625d55]">Production details above describe the project implementation. The public demo provides read-only access for portfolio review.</p>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-function ProductionReadinessSection() {
-  return (
-    <section className="py-12 sm:py-[clamp(56px,7vw,104px)]">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
-          <SectionKicker
-            number={caseStudy.production.number}
-            label={caseStudy.production.label}
-          />
-
-          <div>
-            <p className="max-w-[900px] text-pretty text-[1.65rem] font-medium leading-[1.2] tracking-[-0.045em] sm:text-[clamp(1.65rem,3vw,3rem)] sm:leading-[1.08] sm:tracking-[-0.055em]">
-              {caseStudy.production.title}
-            </p>
-            <p className="mt-5 max-w-[740px] text-[1.04rem] leading-7 text-[#4f4a43] sm:mt-6 sm:text-base sm:text-[#625d55]">
-              {caseStudy.production.description}
-            </p>
-
-            <div className="mt-9 grid gap-8 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:items-start">
-              <IssaMedia
-                media={caseStudy.production.media}
-                className="aspect-[4/3]"
-                imageFit="object-cover"
-                imageClassName="object-center"
-              />
-
-              <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-1">
-                {caseStudy.production.rows.map((item, index) => (
-                  <article
-                    key={item.label}
-                    className="border-t border-[#171614]/[0.08] pt-5"
-                  >
-                    <div className="flex items-baseline gap-4">
-                      <p className="text-sm font-semibold tabular-nums text-[#1d6470]">
-                        {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className="text-[1.2rem] font-semibold leading-7 tracking-[-0.035em] text-[#171614] sm:text-[1.08rem]">
-                        {item.label}
-                      </h3>
-                    </div>
-                    <p className="mt-4 max-w-[620px] text-[1.04rem] leading-7 text-[#4f4a43] sm:text-base sm:text-[#625d55]">
-                      {item.detail}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </Container>
+      </div>
     </section>
   );
 }
 
 function ResultSection() {
   return (
-    <section className="py-12 sm:py-[clamp(56px,7vw,92px)]">
-      <Container>
-        <div className="grid gap-8 border-t border-[#171614]/[0.08] pt-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20 lg:pt-14">
-          <SectionKicker
-            number={caseStudy.result.number}
-            label={caseStudy.result.label}
-          />
-
-          <div>
-            <p className="max-w-[980px] text-pretty text-[1.7rem] font-medium leading-[1.18] tracking-[-0.045em] sm:text-[clamp(1.8rem,3.4vw,3.55rem)] sm:leading-[1.06] sm:tracking-[-0.055em]">
-              {caseStudy.result.title}
-            </p>
-            <p className="mt-5 max-w-[780px] text-[1.04rem] leading-7 text-[#4f4a43] sm:text-base sm:text-[#625d55]">
-              {caseStudy.result.description}
-            </p>
-
-            <ul className="mt-7 grid max-w-[900px] gap-3 border-y border-[#171614]/[0.08] py-5 text-sm font-medium leading-6 text-[#4f4a43] sm:grid-cols-3">
-              {caseStudy.result.outcomes.map((outcome) => (
-                <li key={outcome}>{outcome}</li>
-              ))}
-            </ul>
-
-            <p className="mt-7 max-w-[620px] text-sm leading-6 text-[#6d6558]">
-              {caseStudy.result.note}
-            </p>
-
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
-              {caseStudy.hero.liveUrl ? (
-                <a
-                  href={caseStudy.hero.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-fit border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold transition hover:border-[#171614]/[0.12] hover:text-[#1d6470] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6470]"
-                >
-                  Open the live system ↗
-                </a>
-              ) : null}
-
-              <TransitionLink
-                href="/work"
-                className="inline-flex w-fit border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold transition hover:border-[#171614]/[0.12] hover:text-[#1d6470] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6470]"
-              >
-                Return to work archive ↗
-              </TransitionLink>
-
-              <TransitionLink
-                href="/work/alraimi"
-                className="inline-flex w-fit border-b border-[#171614]/[0.10] pb-1 text-sm font-semibold transition hover:border-[#171614]/[0.12] hover:text-[#1d6470] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6470]"
-              >
-                Next case: Alraimi →
-              </TransitionLink>
-            </div>
-          </div>
+    <section className={`${styles.caseSection} border-t border-[#171614]/10`}>
+      <div className={`${styles.container} ${styles.caseEditorial}`}>
+        <p className={styles.eyebrow}>Outcome</p>
+        <div><h2 className={styles.caseHeading}>{caseStudy.result.title}</h2><p className={styles.body}>{caseStudy.result.description}</p><ul className={styles.taskList}>{caseStudy.result.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul><p className={`${styles.body} mt-6`}>{caseStudy.result.note}</p>
+          <div className={styles.caseLinks}><a href={caseStudy.hero.liveUrl} target="_blank" rel="noreferrer" className={styles.textLink}>Open the live system ↗</a><TransitionLink href="/work" className={styles.textLink}>Return to work archive ↗</TransitionLink><TransitionLink href="/work/alraimi" className={styles.textLink}>Next case: Alraimi →</TransitionLink></div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
 
 export default function IssaCaseStudyPage() {
   return (
-    <main
-      id="main-content"
-      className="min-h-screen overflow-hidden bg-[#f4efe5] text-[#171614]"
-    >
+    <main id="main-content" className={styles.page}>
       <SiteHeader active="work" />
       <HeroSection />
-      <PrimaryProofSection />
-      <StatementSection />
+      <ProductScreens />
       <ProblemSection />
-      <SurfaceProofSection item={caseStudy.teacher} />
-      <SurfaceProofSection item={caseStudy.parent} reverse />
+      <WorkflowsSection />
       <ArchitectureSection />
-      <DesignSystemSection />
-      <ProductionReadinessSection />
+      <DeliverySection />
       <ResultSection />
       <SiteFooter />
     </main>

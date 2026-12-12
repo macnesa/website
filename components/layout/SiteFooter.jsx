@@ -4,9 +4,8 @@ import { siteIdentity, siteLinks } from "@/lib/site";
 export default function SiteFooter() {
   const footer = {
     eyebrow: "Contact",
-    marker: "05 / Open",
-    title: "Send the brief.",
-    note: "Problem, existing site, deadline, or budget range. Enough to start.",
+    title: "Get in touch.",
+    note: "For software engineering roles, projects, or collaboration.",
     email: siteIdentity.email,
   };
 
@@ -25,9 +24,7 @@ export default function SiteFooter() {
               {footer.eyebrow}
             </p>
 
-            <p className="text-[11px] font-semibold uppercase leading-none tracking-[0.16em] text-[#f4efe5]/42 sm:text-right">
-              {footer.marker}
-            </p>
+
           </div>
 
           <div className="mt-[clamp(3.25rem,5.8vw,5.75rem)] grid gap-[clamp(2.25rem,4.8vw,5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(260px,360px)] lg:items-end">

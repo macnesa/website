@@ -1,25 +1,5 @@
 import TransitionLink from "@/components/layout/TransitionLink";
-
-const navItems = [
-  { key: "home", label: "Home", href: "/" },
-  { key: "work", label: "Work", href: "/work" },
-  { key: "about", label: "About", href: "/about" },
-  { key: "contact", label: "Contact", href: "/contact" },
-];
-
-const subtitles = {
-  home: "Software Developer",
-  work: "Selected work",
-  about: "Operator profile",
-  contact: "Project briefing",
-};
-
-const ctas = {
-  home: { label: "View work", href: "/work", outlined: false },
-  work: { label: "Contact", href: "/contact", outlined: false },
-  about: { label: "Contact", href: "/contact", outlined: false },
-  contact: { label: "View work", href: "/work", outlined: true },
-};
+import SiteNavigation from "@/components/layout/SiteNavigation";
 
 function HeaderStamp() {
   return (
@@ -143,114 +123,15 @@ function HeaderStamp() {
 }
 
 export default function SiteHeader({ active }) {
-  const cta = ctas[active] ?? ctas.home;
-
   return (
-    <header className="sticky top-0 z-50 border-b border-[#171614]/[0.045] bg-[#f4efe5]/92 backdrop-blur-xl">
-      <a
-        href="#main-content"
-        className="fixed left-4 top-4 z-[999] -translate-y-[160%] bg-[#171614] px-4 py-2 text-sm font-semibold text-[#f4efe5] transition focus:translate-y-0 focus:outline-none"
-      >
-        Skip to content
-      </a>
-
-      <div className="mx-auto grid h-[72px] w-full max-w-[1440px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 sm:gap-6 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
-        <TransitionLink
-          href="/"
-          aria-label="Go to homepage"
-          className="group flex min-w-0 items-center gap-2 justify-self-start outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5] sm:gap-3"
-        >
+    <header className="sticky top-0 z-50 border-b border-[#171614]/[0.07] bg-[#f4efe5]/95 backdrop-blur-xl">
+      <a href="#main-content" className="fixed left-4 top-4 z-[999] -translate-y-[160%] bg-[#171614] px-4 py-2 text-sm font-semibold text-[#f4efe5] focus:translate-y-0">Skip to content</a>
+      <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
+        <TransitionLink href="/" aria-label="Go to homepage" className="flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a6f3e]">
           <HeaderStamp />
-
-          <span className="block min-w-0">
-            <span className="block truncate text-[15px] font-semibold leading-none tracking-[-0.035em] text-[#171614] sm:text-sm">
-              Macnesa
-            </span>
-            <span className="mt-1 hidden text-xs leading-none text-[#6f6a60] sm:block">
-              {subtitles[active] ?? subtitles.home}
-            </span>
-          </span>
+          <span className="text-[15px] font-semibold tracking-[-0.035em]">Macnesa</span>
         </TransitionLink>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-7 justify-self-center md:flex"
-        >
-          {navItems.map((item) =>
-            item.key === active ? (
-              <span
-                key={item.key}
-                aria-current="page"
-                className="text-sm font-medium text-[#171614]"
-              >
-                {item.label}
-              </span>
-            ) : (
-              <TransitionLink
-                key={item.key}
-                href={item.href}
-                className="text-sm text-[#6f6a60] transition hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
-              >
-                {item.label}
-              </TransitionLink>
-            ),
-          )}
-        </nav>
-
-        <TransitionLink
-          href={cta.href}
-          className={
-            cta.outlined
-              ? "group relative inline-flex min-h-[2.75rem] w-fit items-center justify-self-end gap-2.5 overflow-hidden rounded-[1rem] border border-[#171614]/16 bg-[#f4efe5]/60 py-1.5 pl-3.5 pr-1.5 text-sm font-semibold text-[#5f5a52] shadow-[inset_0_1px_0_rgba(255,255,255,0.34)] backdrop-blur-[2px] transition duration-300 hover:-translate-y-px hover:border-[#171614]/30 hover:bg-[#efe6d7]/82 hover:text-[#171614] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
-              : "group relative inline-flex min-h-[2.75rem] w-fit items-center justify-self-end gap-2.5 overflow-hidden rounded-[1rem] border border-[#171614]/90 bg-[#171614] py-1.5 pl-3.5 pr-1.5 text-sm font-semibold text-[#f4efe5] shadow-[0_10px_26px_rgba(23,22,20,0.13),inset_0_1px_0_rgba(244,239,229,0.12)] transition duration-300 hover:-translate-y-px hover:bg-[#211f1b] hover:shadow-[0_14px_34px_rgba(23,22,20,0.17),inset_0_1px_0_rgba(244,239,229,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6f3e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4efe5]"
-          }
-        >
-          {cta.outlined ? (
-            <>
-              <span className="relative z-10 tracking-[-0.01em]">
-                {cta.label}
-              </span>
-
-              <span
-                aria-hidden="true"
-                className="relative grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[0.78rem] border border-[#171614]/8 bg-[#171614]/[0.035] transition duration-300 group-hover:border-[#171614]/14 group-hover:bg-[#171614]"
-              >
-                <span className="absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
-                  <span className="absolute inset-0 bg-[radial-gradient(circle_at_64%_68%,rgba(200,178,122,0.28)_0%,rgba(200,178,122,0.1)_34%,rgba(23,22,20,0)_72%)]" />
-                </span>
-
-                <span className="relative h-3.5 w-3.5 rounded-full border border-[#171614]/10 bg-[#171614]/[0.04] transition duration-300 group-hover:border-[#f4efe5]/18 group-hover:bg-[#f4efe5]/[0.08]">
-                  <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8a6f3e]/85 transition duration-300 group-hover:bg-[#f4efe5]" />
-                  <span className="absolute -right-0.5 top-0 h-1 w-1 rounded-full bg-[#171614]/28 transition duration-300 group-hover:bg-[#c8b27a]" />
-                </span>
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="pointer-events-none absolute inset-0 opacity-75 transition duration-300 group-hover:opacity-100">
-                <span className="absolute inset-0 bg-[radial-gradient(circle_at_18%_28%,rgba(244,239,229,0.1)_0%,rgba(244,239,229,0.035)_28%,rgba(244,239,229,0)_56%)]" />
-                <span className="absolute inset-0 bg-[radial-gradient(circle_at_86%_74%,rgba(200,178,122,0.2)_0%,rgba(138,111,62,0.09)_30%,rgba(23,22,20,0)_64%)]" />
-              </span>
-
-              <span className="relative z-10 tracking-[-0.01em]">
-                {cta.label}
-              </span>
-
-              <span
-                aria-hidden="true"
-                className="relative grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[0.78rem] border border-[#f4efe5]/10 bg-[#f4efe5]/[0.06] shadow-[inset_0_1px_0_rgba(244,239,229,0.12)] transition duration-300 group-hover:scale-[1.03] group-hover:bg-[#8a6f3e]/24"
-              >
-                <span className="absolute inset-0 bg-[radial-gradient(circle_at_67%_69%,rgba(200,178,122,0.36)_0%,rgba(200,178,122,0.12)_38%,rgba(244,239,229,0)_72%)]" />
-
-                <span className="relative h-3.5 w-3.5 rounded-full border border-[#f4efe5]/18 bg-[#f4efe5]/[0.08] transition duration-300 group-hover:scale-105">
-                  <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8b27a] shadow-[0_0_14px_rgba(200,178,122,0.34)] transition duration-300 group-hover:bg-[#f4efe5]" />
-                  <span className="absolute -right-0.5 top-0 h-1 w-1 rounded-full bg-[#f4efe5]/70 transition duration-300 group-hover:bg-[#c8b27a]" />
-                  <span className="absolute bottom-0 left-0 h-1 w-1 rounded-full bg-[#c8b27a]/70 transition duration-300 group-hover:bg-[#f4efe5]/80" />
-                </span>
-              </span>
-            </>
-          )}
-        </TransitionLink>
+        <SiteNavigation active={active} />
       </div>
     </header>
   );
